@@ -1,5 +1,13 @@
 # Release-candidate verification
 
+**Historical verification log:** statements below describe an earlier release.
+TGIF checkpoint replay and metric recomputation were subsequently completed in
+the [December 17 audit](docs/tgif_case1_revision_20261217/README.md); its
+[verification record](docs/tgif_case1_revision_20261217/frozen_diagnostics/verification.json)
+reports zero prediction mismatches. This does not remove the historical
+preprocessing and evaluation limitations.
+
+
 > Historical record for the legacy WEAR final-v1 bundle. The WEAR values and
 > checks below predate `fixed_epoch_loso_v2`; current results and reproduction
 > commands are in [docs/results.md](docs/results.md) and

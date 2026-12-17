@@ -1,5 +1,11 @@
 # TGIF DWA reproducibility package
 
+**2026-12-17 reporting revision:** the final TGIF model remains this saved
+video + vibration DWA. Use the [current manuscript handoff](../docs/tgif_case1_revision_20261217/README.md)
+for corrected figures, three-model comparisons, chapter replacements and completed
+frozen diagnostics. Original comparison images here remain historical artifacts.
+
+
 This folder contains the TGIF DWA inference code, its five split-specific checkpoints, comparison figures, and the metric workbook. It is organized as a standalone addition to the main repository.
 
 ## Start here

@@ -1,5 +1,10 @@
 # Distribution roadmap
 
+**Historical release plan:** TGIF DWA code and five checkpoints are now
+available. Use the [current Case 1 handoff](docs/tgif_case1_revision_20261217/README.md)
+for final-model reporting. Older display numbers below are not its final results.
+
+
 The current WEAR release provides sensor-driven DWA, reference baselines,
 versioned checkpoints and reproducible numerical figures. Follow-up work:
 

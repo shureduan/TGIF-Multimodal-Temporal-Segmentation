@@ -2,34 +2,45 @@
 
 ## TGIF sewing dataset
 
-The TGIF homepage values are transcribed from the annotations in
-`assets/tgif_video_vs_multimodal.png`, as confirmed by the project owner. They
-are not estimated from bar heights and were not recomputed in this release pass.
+The final Case 1 configuration uses video plus vibration with two-round DWA and
+a shared MS-TCN. The [chapter revision README](tgif_case1_revision_20261217/README.md)
+is the reporting contract for the saved historical model; see its English
+[replacement text](tgif_case1_revision_20261217/paper_handoff/case1_legacy_replacement.tex)
+and [figure captions](tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md).
 
-| Metric | Video-only (%) | Multimodal (%) | Change (percentage points) |
+| Configuration | Accuracy (%) | Edit | F1@0.50 (%) |
 |---|---:|---:|---:|
-| Accuracy | 91.9 | 92.5 | +0.6 |
-| Edit score | 89.7 | 91.4 | +1.7 |
-| Macro-F1 | 92.3 | 92.7 | +0.4 |
-| Idle recall | 93.6 | 94.2 | +0.6 |
-| Sewing recall | 91.8 | 92.3 | +0.5 |
-| Handling recall | 87.7 | 88.2 | +0.5 |
+| Full-frame video | 90.2374 | 90.1332 | 88.2958 |
+| Dual-ROI gated video | 91.2454 | 91.4634 | 88.5635 |
+| Video + vibration DWA | 91.3132 | 90.2536 | 88.6456 |
 
-The source figure contains error bars, but their statistical definition is not
-available in the release materials. This document therefore does not assign a
-seed count, standard deviation, confidence interval, or significance test to
-them. It also does not add F1@50 because that value is not present in the
-specified figure.
+[All six metrics and population SD](tgif_case1_revision_20261217/reports/three_model_summary.csv)
+use per-chunk scores, then six-chunk split means, then five equally weighted
+split means. These are repeated 60/6 validation draws, not disjoint test folds;
+split seeds differ, model seed remains 0. The fixed-three-class chunk Macro-F1
+assigns zero to absent classes. Edit is a score with higher better; historical
+unknown labels were removed before computing segment metrics.
 
-The timeline `assets/tgif_timeline_seed43.png` is explicitly labeled seed 43 and
-“val good-vib, concatenated.” It contains two time panels, each approximately
-0–900 seconds, with GT, pure-video, and multimodal tracks for idle, sewing, and
-handling. It is used as a qualitative prediction trace only; no specific
-boundary correction is inferred from the image.
+Activity-label-assisted upstream alignment, shared visual normalization,
+same-recording/overlapping training and validation crops, and checkpoint
+selection on the reported validation set prevent an independent-test
+interpretation. ROI, gating and temporal initialization also differ between
+configurations, so differences do not isolate DWA or sensor effects.
 
-These figures are the release's authoritative TGIF display evidence. They retain
-the method names Video-only and Multimodal. Runtime validation of the maintained
-model code is reported separately and does not alter these confirmed results.
+Revised [Figure 5](tgif_case1_revision_20261217/figures/historical_fig5_corrected.svg)
+and [Figure 6](tgif_case1_revision_20261217/figures/historical_fig6_corrected.svg)
+retain old data with corrected axes and captions. Error bars are population SD,
+not confidence intervals. Each confusion matrix pools 67,380 valid prediction
+instances from 30 appearances / 27 distinct chunk IDs; these are not independent
+samples. The old station3 30-minute split-43 timeline contains training chunks;
+only station3_seg02 was validation.
+
+The earlier 91.9%/92.5% [homepage display](archive_tgif_original_display.md)
+remains archived, not the final model's quantitative evidence. Lower scores from
+[separate stricter video audits](tgif_case1_revision_20261217/reports/separate_protocol_audits.csv)
+are preserved and must not be paired with this historical multimodal score.
+[Completed frozen diagnostics](tgif_case1_revision_20261217/FROZEN_DIAGNOSTICS_CN.md)
+are post-hoc inference interventions, not independently retrained ablations.
 
 ## WEAR
 

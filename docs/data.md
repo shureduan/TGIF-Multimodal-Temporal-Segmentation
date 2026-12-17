@@ -69,14 +69,18 @@ vibration_features/
 └── recording_id_vib.npy     # per-frame vibration features before window pooling
 ```
 
-The pipeline uses approximately 7.4933 video features per second and aligned
-500-Hz vibration. The [TGIF handoff](../handling_time_analysis/) now pins the
-VideoMAE revision, clip sampling, image processing and model statistics. Its
-three scripts extract global/operator features, produce four vibration features
-and classify activity intervals. Supply the recording-specific ROI and fixed
-clock offset. See that folder for CSV formats and missing-sensor behavior.
+The final TGIF Case 1 uses approximately 7.4933 visual anchors/s and six
+precomputed vibration descriptors from a nominal 500-Hz raw grid. The historical
+cache files are named `<recording>_vib2040.npy` and contain `[T,6]` arrays.
+Historical alignment used Sewing annotations before splitting; available caches
+include interpolated gaps. See the [precise historical contract](tgif_case1_revision_20261217/README.md).
 
-TGIF raw videos, annotations, ROI calibrations, vibration recordings and derived
-feature arrays remain laboratory assets. The repository distributes code; the research group supplies trained
-segmentation-model bundles, recording data and recording-specific calibration
-separately.
+The [runtime handoff](../handling_time_analysis/) accepts a supplied fixed ROI
+and independent clock offset. Select `--feature-set dwa6` with `--model tgif-dwa`.
+Its per-row gap masking and pinned extractor do not establish that all historical
+caches used identical extraction or missing-data behavior. The earlier
+`handling4` profile uses four features and a different head.
+
+TGIF raw recordings, annotations, ROI metadata and derived arrays are laboratory
+assets and are not public downloads. Saved DWA checkpoints are already included
+in the reproducibility package; earlier handling4 bundles are supplied separately.

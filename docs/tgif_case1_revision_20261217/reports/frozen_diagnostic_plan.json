@@ -1,0 +1,36 @@
+{
+  "declared_before_diagnostic_execution": true,
+  "planning_date": "2026-12-17",
+  "study_type": "post-hoc frozen-model sensitivity diagnostics",
+  "variants": [
+    "full",
+    "first_round",
+    "no_sensor",
+    "no_resize"
+  ],
+  "primary_metric": "f1_50",
+  "other_metrics": [
+    "accuracy",
+    "macro_f1",
+    "edit",
+    "f1_10",
+    "f1_25"
+  ],
+  "cohorts": [
+    "all_historical_validation",
+    "cache_available_only"
+  ],
+  "cohort_rule": "Availability of archived vibration cache; NOT independent verified raw coverage. Within each split, average its eligible chunks, then equal-weight five split means.",
+  "selection": "All five archived checkpoints and all 30 validation chunk appearances, with all variants reported regardless of direction.",
+  "no_sensor": "All-false availability mask; keep the multimodal visual projection and classifier. Not a separately trained video baseline.",
+  "first_round": "Read final-stage logits from the first pass of the full two-round model. This pass was not independently trained as a single-round model.",
+  "no_resize": "SignalAblationConfig(resize=False) in BOTH passes; retain predicted-segment second-pass seed, attention, missing barriers, classifier and all learned weights.",
+  "prohibited_claims": [
+    "independent test performance",
+    "causal effect of retraining a component",
+    "statistical significance from dependent anchor counts",
+    "validated raw-gap robustness"
+  ],
+  "training": "No optimizer, calibration, model selection or fine-tuning; eval mode and inference_mode only.",
+  "interpretation": "Historical label-assisted alignment, shared visual statistics, repeated dependent splits and validation checkpoint selection remain unchanged."
+}

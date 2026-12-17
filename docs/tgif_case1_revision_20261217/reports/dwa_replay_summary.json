@@ -1,0 +1,13 @@
+{
+  "status": "EXACT_ARCHIVED_PREDICTIONS_REPRODUCED",
+  "trained_models": 0,
+  "optimizer_steps": 0,
+  "checkpoints": 5,
+  "selected_chunk_appearances": 30,
+  "anchors": 67410,
+  "valid_anchors": 67380,
+  "prediction_disagreements": 0,
+  "two_rounds_confirmed": true,
+  "elapsed_seconds": 4.728677034378052,
+  "interpretation": "Numerical reproduction only; does not remove label-assisted preprocessing, dependent splits, or confounding."
+}

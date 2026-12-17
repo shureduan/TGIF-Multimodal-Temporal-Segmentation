@@ -1,0 +1,24 @@
+{
+  "status": "PASSED",
+  "trained_models": 0,
+  "optimizer_steps": 0,
+  "relative_links_checked": 120,
+  "broken_links": [],
+  "metric_aggregation_recount": true,
+  "all_frozen_variant_outcomes_retained": true,
+  "full_model_matches_historical_table": true,
+  "legacy_chunk_ledger_rows": 66,
+  "checkpoint_hashes_verified": 6,
+  "constructor_factory_forward_shape": [
+    4,
+    1,
+    3,
+    64
+  ],
+  "checkpoint_smoke_test": "PASSED",
+  "diagnostic_figure_visually_reviewed": true,
+  "overleaf_modified": false,
+  "latest_shared_main_read": false,
+  "shared_main_compiled": false,
+  "archived_model_and_WEAR_data_unchanged": true
+}

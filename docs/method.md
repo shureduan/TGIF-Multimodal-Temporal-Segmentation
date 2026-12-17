@@ -140,10 +140,15 @@ The original fixed-margin implementation remains reproducible through
 
 ## Dataset adapters and result presentation
 
-- TGIF uses global/operator ROI VideoMAE features and aligned vibration. Its
-  confirmed Video-only and Multimodal results are presented using the two
-  project-owner-approved original figures.
-- This sensor-driven release, its new weights and new experiments apply to WEAR.
+TGIF final Case 1 uses global/operator VideoMAE features, six vibration
+descriptors, a 512+6-D classifier input and two shared rounds. Its historical
+preprocessing used annotation-assisted alignment; its repeated validation is
+not independent testing. See the [TGIF reporting contract](tgif_case1_revision_20261217/README.md)
+and [implemented historical diagram](tgif_case1_revision_20261217/figures/case1_legacy_method.svg).
+
+The WEAR protocol and independently retrained WEAR controls above remain a
+separate study. They do not establish TGIF component effects. The former
+four-feature TGIF handling model is also a separate implementation.
 
 ## Code map
 

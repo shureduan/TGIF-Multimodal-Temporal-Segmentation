@@ -1,0 +1,34 @@
+digraph Case1 {
+  graph [rankdir=TB, bgcolor="white", pad="0.3", nodesep="0.55", ranksep="0.55", fontname="Helvetica", fontsize=18,
+         label="Case 1: historical preprocessing and two-round DWA", labelloc=t];
+  node [shape=box, style="rounded,filled", fillcolor="#F3F7FA", color="#43647A", fontname="Helvetica", fontsize=12, margin="0.16,0.12"];
+  edge [color="#43647A", fontname="Helvetica", fontsize=10, arrowsize=.7];
+  {rank=same;
+    video [label="Cached global + operator streams\n768 + 768 dimensions\nFixed historical normalization"];
+    imu [label="Historical acceleration files\nNominal 500-Hz reconstruction"];
+    labels [label="Activity annotations\nUsed before data splitting", color="#A65022", fillcolor="#FFF0E3"];
+  }
+  projection [label="Scalar ROI gates\n1536 -> 512 projection\nLayerNorm + ReLU"];
+  preprocessing [label="Historical sensor preprocessing\nLabel-assisted time-offset estimation\n2-s baseline + 2-s FFT features\nMissing-sample filling / feature interpolation\n6 standardized descriptors", color="#A65022", fillcolor="#FFF0E3"];
+  video -> projection;
+  imu -> preprocessing;
+  labels -> preprocessing [label="alignment + eligibility", color="#A65022"];
+  controller [label="Shared signal-based support controller\nRound 1 seed: approximately +/-2 s\nRound 2 seed: first-round predicted segment\nClip at changes; contract or expand support"];
+  attention [label="Shared one-way attention\nVideo Q / sensor K, V\n128-D normalized Q/K\n6-D weighted sensor context"];
+  fusion [label="Concatenate visual vector + sensor context\n512 + 6 = 518 dimensions"];
+  classifier [label="ONE shared four-stage MS-TCN\n8 layers/stage, 64 channels, dropout 0.1\nSame parameters in both rounds"];
+  prediction [label="Final-stage activity prediction\nRound 1: form contiguous predicted segments\nRound 2: retain final labels", fillcolor="#EAF4EF", color="#276F56"];
+  preprocessing -> controller [label="sensor statistics + descriptors"];
+  controller -> attention [label="selected support and sensor K/V"];
+  projection -> attention [label="video query"];
+  projection -> fusion [label="512-D visual vector"];
+  attention -> fusion [label="6-D context"];
+  fusion -> classifier;
+  classifier -> prediction;
+  prediction -> controller [label="Only after Round 1:\ndetached predicted segments", color="#276F56", penwidth=1.5, constraint=false];
+  output [label="Idle / Sewing / Handling timeline\nOptional retrospective duration aggregation\nNo independent cycle-time or capacity validation", fillcolor="#EAF4EF", color="#276F56"];
+  prediction -> output [label="after Round 2"];
+  limitation [label="Unavailable sensor file -> zero sensor context.\nAvailable interpolated caches did not identify all original raw gaps.\nFull-frame reference: global 768 -> linear 512 -> separate scratch MS-TCN.\nDWA also used WEAR temporal-residual initialization: not a matched ablation.",
+              fillcolor="#FFF0E3", color="#A65022", fontsize=11];
+  output -> limitation [style=invis];
+}

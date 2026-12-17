@@ -1,5 +1,14 @@
 # TGIF Dynamic-Window Attention (DWA)
 
+**2026-12-17 clarification:** weights are unchanged. The
+[current Case 1 reporting contract](../../docs/tgif_case1_revision_20261217/README.md)
+and [revised captions](../../docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md)
+replace the old display framing. Historical masks were true for every row of an
+available cache, including interpolated gaps; strict per-row masking below is an
+inference capability. Activity annotations participated in alignment before
+splitting. Validation selected checkpoints and supplied reported scores.
+
+
 This folder contains the TGIF DWA inference implementation, five validation-split checkpoints, and a small runner for aligned, pre-extracted features. It does not include TGIF video/sensor data, the VideoMAE backbone weights, or the upstream feature-extraction pipeline.
 
 ## Contents

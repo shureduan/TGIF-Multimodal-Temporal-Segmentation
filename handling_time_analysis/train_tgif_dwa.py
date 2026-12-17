@@ -161,7 +161,7 @@ def tensors(record, sensor_mean, sensor_std, device):
 
 def build_model(method, train_records, sensor_mean, sensor_std, wear_checkpoint):
     if method == 'video':
-        model = VideoMSTCN(dropout=0.1, roi_weights=None)
+        model = VideoMSTCN(dropout=0.1)
         transfer = {'source': None, 'copied_tensors': 0, 'copied_parameters': 0}
         return model, transfer, None
     if method != 'dwa':

@@ -78,13 +78,16 @@ instructions and legacy manifest details. The old unversioned manifest under
 
 ## TGIF model availability
 
-The [TGIF handling-time handoff](../handling_time_analysis/) provides trained
-256-D adaptive-window attention models for split seeds 41, 17, 43, 5, 31 and 59.
-The model bundles are supplied within the laboratory. Each checksummed bundle
-pairs a model with its frozen video normalization and
-training-split vibration statistics. Install a laboratory-provided ZIP with `download_models.py --archive`; these TGIF
-models have a different architecture and feature contract from WEAR.
+The final Case 1 model is the six-feature, two-round DWA in
+[the public reproducibility package](../tgif_dwa_reproducibility/). Five saved
+checkpoints correspond to split seeds 41, 11, 43, 17 and 53, with the fixed
+1536-D video normalization and checkpoint-specific sensor statistics. They are
+alternative validation-selected models, not an ensemble or a final all-data fit.
 
-Raw TGIF recordings, annotations and ROI calibration remain laboratory assets.
-The handoff computes predictions and handling durations for supplied recordings;
-the existing aggregate TGIF figures remain a separate result record.
+The older 256-D / four-feature `handling4` model has different laboratory
+bundles (seeds 41, 17, 43, 5, 31, 59). Its architecture and results must not be
+substituted for the final DWA. Runtime supports both via an explicit model option.
+
+Raw recordings, labels, ROI metadata and cached features remain laboratory
+assets. [Revision and evaluation limits](tgif_case1_revision_20261217/README.md)
+apply to the historical saved checkpoints.

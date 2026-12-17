@@ -1,5 +1,12 @@
 # TGIF handling-time analysis: code for the three method subsections
 
+**Final Case 1 routing (2026-12-17):** use `--feature-set dwa6` and
+`--model tgif-dwa` for the final video + vibration model. The default `handling4`
+commands below describe a separate historical model. Read the
+[chapter-by-chapter reporting contract](../docs/tgif_case1_revision_20261217/README.md)
+for current numbers, exact historical preprocessing and claim limits.
+
+
 Start here for the TGIF sewing/handling study. The three scripts below form the
 visual extraction → vibration extraction → fusion/classification workflow. The
 original four-feature handling model remains available, and the third step now

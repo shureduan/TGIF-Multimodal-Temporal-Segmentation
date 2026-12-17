@@ -1,0 +1,86 @@
+% LOCAL REPLACEMENT FRAGMENTS, NOT APPLIED TO OVERLEAF.
+% Target: Case 1 sections 4.1.1--4.1.5. Preserve the shared manuscript's labels.
+% Describes HISTORICAL runs only. Do not combine with the December grouped protocol.
+% Heading level assumes Case 1 is subsection 4.1; preserve the actual shared heading structure when merging.
+
+\subsubsection{Data collection and analysis units}
+Case 1 illustrates the retrospective processing of workstation video and vibration data into Idle, Sewing, and Handling activity labels. Sewing corresponds to the activity also referred to as stitching. The retained visual assets comprise 11 video/crop identifiers associated with four distinct workstations. Each identifier contains 13,486 cached visual anchors. The historical loader retained six consecutive chunks of 2,247 anchors from each identifier, yielding 66 approximately five-minute chunks and discarding four trailing anchors per identifier. These chunks are computational analysis units, not 66 independently acquired recordings. A supplementary ledger maps each identifier and chunk to its workstation.
+
+The original ROS bags are no longer available. Clip clock annotations are retained in the video-renaming records, but the original acquisition-session identities and worker independence could not be established from the retained assets. The historical protocol did not group all clips from a workstation or source recording into one partition. The available provenance audit also identified overlapping crops. Accordingly, this case is presented as a retrospective system illustration using historical segment-level validation, not an independent test on unseen recordings, workers, or workstations. The activity annotations are the reference for the reported classification scores; no independent product-level cycle-boundary annotations or production-capacity measurements are evaluated here.
+
+\subsubsection{Visual feature extraction}
+The temporal models consume fixed, pre-extracted VideoMAE feature arrays~\cite{tong2022videomae}. Each anchor has a 768-dimensional global stream and, for the multimodal model, a 768-dimensional operator-ROI stream. The retained extractor recipe uses centered 16-frame clips with a four-source-frame sampling interval and a four-frame anchor stride. The cached timestamp spacing is approximately 0.133467 seconds, corresponding to approximately 7.49 feature anchors per second. These are feature anchors rather than independent video frames. Centered sampling and noncausal temporal convolutions make this an offline analysis.
+
+The global stream represents the full frame. The operator stream uses one fixed crop per video from the saved automatic person-ROI configuration, based on aggregated detections. It is not a frame-by-frame hand crop; the wrist-derived work-area ROI is a separate configuration. The retained caches are identified by file hashes. Numerical spot checks did not establish that every historical cache was reproduced by one homogeneous encoder and preprocessing configuration. The reported results therefore concern the retained cached inputs and the trained temporal models, rather than a newly verified end-to-end feature-extraction pipeline.
+
+The historical experiment reused a fixed 1,536-dimensional video mean and standard-deviation file across all splits. Its complete fitting-data provenance is unavailable, so fold-exclusive fitting of these visual statistics is not claimed. The full-frame reference used the first 768 components and a learned linear projection to 512 dimensions, followed by layer normalization and ReLU. In the multimodal model, the standardized global and operator vectors, $g_t,o_t\in\mathbb{R}^{768}$, are combined by learned scalar gates:
+\begin{equation}
+ \begin{aligned}
+ u_t&=[\gamma_g(g_t)g_t;\gamma_o([g_t;o_t])o_t],\\
+ v_t&=\operatorname{ReLU}\!\left(\operatorname{LN}(Wu_t+b)\right)
+ \in\mathbb{R}^{512}.
+ \end{aligned}
+\end{equation}
+Each gate is a linear--ReLU--linear--sigmoid network. This is a learned gated projection, not PCA or two independently specified 256-dimensional feature streams.
+
+\subsubsection{Historical vibration preprocessing}
+The historical builder converted tri-axial acceleration counts using a scale factor of 16,384 counts per $g$, formed their Euclidean magnitude, and placed samples on a nominal 500-Hz grid. It anchored each CSV to the minute encoded in its filename and placed samples within that file according to their timestamp differences from its first sample. This historical per-file clock reconstruction is not asserted to recover a hardware-synchronized continuous recording.
+
+The builder estimated each video's offset by maximizing the correlation between dynamic vibration RMS and its Sewing annotations, with a coarse search over $\pm120$ seconds and a local 0.1-second refinement. It retained a vibration cache when the availability statistic exceeded 30\% and the alignment correlation was at least 0.20. This operation used the video's annotations before the subsequent segment-level training/validation split. It was not confined to training annotations and was not independently checked by synchronization pulses or manual timing records. The resulting validation scores must therefore be interpreted as historical, label-assisted processing results, not independently synchronized deployment accuracies.
+
+For the feature calculation, a centered two-second rolling mean is subtracted from the acceleration magnitude. At each visual anchor, the builder uses a centered $N=1000$-sample window of this dynamic signal, denoted $d_t[n]$, with a symmetric Hann window $h[n]$:
+\begin{equation}
+ \begin{aligned}
+ P_t[k]&=\frac{1}{N}\left|\sum_{n=0}^{N-1}d_t[n]h[n]e^{-2\pi\mathrm{i}kn/N}\right|^2,\\
+ f_k&=500k/N.
+ \end{aligned}
+\end{equation}
+These are FFT-power proxies under the implemented normalization, not calibrated power spectral densities. With $E_B=\sum_{f_k\in B}P_t[k]$ and $E_{\mathrm{tot}}=E_{[0.5,150]}$, the six descriptors are
+\begin{equation}
+ z_t=[R_t,L_t,r_t^{[20,40]},r_t^{[20,30)},r_t^{[30,40]},\nu_t],
+\end{equation}
+where
+\begin{equation}
+ \begin{aligned}
+ R_t&=\sqrt{N^{-1}\sum_n d_t[n]^2},\\
+ L_t&=\log_{10}(E_{[20,40]}+\epsilon),\\
+ r_t^B&=E_B/(E_{\mathrm{tot}}+\epsilon),\\
+ \nu_t&=(f_{\mathrm{peak},[20,40]}-20)/20,\quad\epsilon=10^{-12}.
+ \end{aligned}
+\end{equation}
+The RMS follows the loader's acceleration scale; the ratios and normalized peak frequency are dimensionless. The 30-Hz bin is assigned to the upper sub-band. The 20--40-Hz range is a fixed engineering feature choice. A machine rate of 1,200--1,400 stitches/min, if supported by the equipment record, corresponds to 20--23.33 events/s and alone does not justify the full band.
+
+The historical feature calculation accepted windows with at least 30\% finite dynamic-signal samples, replaced missing samples within accepted windows by zero, and linearly interpolated remaining missing feature rows, including endpoint extension through the numerical interpolation routine. Consequently, an existing cache was not evidence of continuous raw-sensor coverage. Six of the 11 identifiers had vibration caches, corresponding to 36 of the 66 chunks. The historical loader marked all rows of each available cache as sensor-valid; missing files produced an all-false availability mask. It did not retain a trustworthy per-anchor mask of the original raw gaps. Sensor standardization and the DWA controller statistics were fitted from the processed training-split sensor rows, which does not remove the earlier label-assisted alignment or interpolation limitations.
+
+\subsubsection{Multimodal fusion, classification, and historical training}
+The model applies one-way attention from video to vibration. The 512-dimensional visual representation supplies the query; the six standardized vibration descriptors supply keys and unprojected values. The query and key projections have dimension 128 and are $\ell_2$-normalized. For a selected support $\mathcal{W}_t$, the implementation uses temperature-scaled cosine attention,
+\begin{equation}
+ \begin{aligned}
+ \alpha_{tj}&=\frac{\exp(\tau q_t^{\mathsf T} k_j)}{\sum_{u\in\mathcal{W}_t}\exp(\tau q_t^{\mathsf T} k_u)},\\
+ c_t&=\sum_{j\in\mathcal{W}_t}\alpha_{tj}s_j\in\mathbb{R}^{6}.
+ \end{aligned}
+\end{equation}
+The learned score scale is constrained to $[1,20]$ and initialized to 5; no additional $1/\sqrt{128}$ factor is applied. The visual vector and vibration context are concatenated into a 518-dimensional classifier input. The classifier is a four-stage MS-TCN~\cite{abufarha2019mstcn}, with eight dilated residual layers per stage, 64 channels and dropout 0.1.
+
+Two rounds are executed with shared attention and MS-TCN parameters. Round 1 starts from a candidate support of approximately $\pm2$ seconds. A deterministic signal-statistics controller clips support at detected signal changes, contracts statistically equivalent stable regions, and can expand unstable or undersampled support within the permitted signal region. Round 2 starts from the contiguous same-class segment predicted in Round 1; these discrete predictions are detached from the gradient graph. The controller adjusts that support again before the second attention/classification pass. The final stage of Round 2 supplies the output labels. Although the first-round method is named \texttt{fixed\_window\_attention} in the implementation, its initial window is resized by the signal controller; it is not a fixed-window ablation. No separate video pre-classifier or ground-truth segment enters these two forward passes. This statement concerns the classifier only: the upstream historical time alignment did use annotations as described above.
+
+An unavailable sensor cache yields zero sensor context while retaining video classification. The architecture can mask individual unavailable sensor rows, but the saved experiments used the file-level availability policy described above. The zero-context path of a trained multimodal model is not asserted to equal an independently trained video baseline. The optional idle/activity probe had $\beta=0$ in the historical checkpoints and did not change the output logits.
+
+The historical full-frame baseline was initialized from scratch. The multimodal model copied 128 shape-compatible temporal-residual tensors, comprising 528,384 parameters, from a saved WEAR checkpoint; the task-specific input/output layers were not copied by this rule. The comparison therefore changes visual inputs, gating, sensor use, fusion, and temporal initialization together. It is a comparison of two system configurations, not a controlled single-component ablation.
+
+Both configurations used Adam with learning rate 0.0005, zero weight decay, learning-rate halving every 30 epochs, gradient-norm clipping at 5, and a 150-epoch limit. One 2,247-anchor chunk was processed per optimizer step. Model initialization used seed 0 throughout. The five reported seeds, 41, 11, 43, 17 and 53, determined data splits rather than five different model-initialization seeds. The multimodal training supervised the final round, summing cross entropy and a 0.15-weighted adjacent raw-logit squared-difference term, clipped at 9, over the four stages. Unknown labels ($-100$) were ignored by cross entropy; the historical smoothing calculation did not separately mask adjacency across unknown labels. This raw-logit smoothing variant is not described as the unmodified original MS-TCN loss.
+
+\subsubsection{Historical validation protocol and results}
+For each of five repeated splits, the 66 chunks were ranked by their annotated Idle fraction and divided into six strata. One chunk per stratum was selected for validation, giving 60 training and six validation chunks per split. These were repeated segment-level validation draws, not five disjoint cross-validation folds. All 30 validation-chunk appearances had other chunks from the same video identifier in training. A provenance check additionally identified physical time overlap with training crops in two selected validation appearances. The validation data were used to select the checkpoint with the highest mean per-chunk F1@0.50 across the 150 epochs, and the selected checkpoint was then reported on that same validation set. There was no separate final test set.
+
+Metrics were computed for each validation chunk, averaged across its six chunks within a split, and then summarized by the mean and population standard deviation across the five splits. Accuracy is the percentage of correctly classified labeled anchors. Macro-F1 uses the fixed classes Idle, Sewing and Handling; a class with zero F1 denominator receives zero, including in single-class chunks. Edit is the normalized Levenshtein score of the collapsed activity sequences on a 0--100 scale, with higher values better. Segmental F1 uses same-class one-to-one matches at intersection-over-union thresholds 0.10, 0.25 and 0.50. In the historical scorer, unknown-label positions were removed before segmentation, potentially joining activity runs across annotation gaps. The preserved values use that historical definition; they are not silently relabeled as results of the later gap-preserving scorer.
+
+The archived full-frame and multimodal configurations achieved mean validation Accuracies of $90.24\pm2.16\%$ and $91.31\pm1.48\%$, respectively. Their Edit scores were $90.13\pm2.77$ and $90.25\pm4.22$, and F1@0.50 values were $88.30\pm3.36\%$ and $88.65\pm3.52\%$. The descriptive differences were 1.08 percentage points in Accuracy, 0.12 Edit-score units and 0.35 percentage points in F1@0.50. These values are historical validation summaries under the label-assisted preprocessing and dependent splitting described above. They are not unbiased estimates of held-out deployment performance, and no statistical significance or isolated DWA benefit is inferred.
+
+A separate archived dual-ROI gated video configuration achieved 91.25\% Accuracy, 91.46 Edit and 88.56\% F1@0.50 under the same repeated-split scheme. Relative to this visually closer configuration, the multimodal differences were approximately $+0.07$ percentage points, $-1.21$ Edit-score units and $+0.08$ percentage points, respectively. Temporal initialization still differed. These additional records do not establish a consistent incremental benefit from vibration or dynamic resizing.
+
+The pooled confusion matrices each contain 67,380 valid prediction instances from 30 selected chunk appearances. Those appearances correspond to 27 distinct chunk identifiers; identifiers can also refer to overlapping physical crops. The count is therefore not a sample size of independent observations. Rows denote reference activities and columns predictions, ordered Idle, Sewing, Handling; percentages are normalized within each row. The split variability and pooled counts do not constitute confidence intervals or independent replication across workstations.
+
+A post-hoc frozen-checkpoint diagnostic was additionally performed on all five archived multimodal models and the same 30 validation-chunk appearances without optimization or recalibration. Masking all vibration inputs reduced mean F1@0.50 from 88.65 to 87.47; the first-round output obtained 88.33. Disabling signal-based resizing in both rounds increased F1@0.50 to 89.03 and Edit from 90.25 to 91.07. All six metrics and both the full validation set and the cache-available subset are retained in the supplementary diagnostic record. These inference interventions indicate some sensitivity to sensor input but do not demonstrate a benefit from signal-based resizing. They are not independently retrained ablations and retain all historical preprocessing and validation dependencies.
+
+This case illustrates activity-label production and its possible use in duration aggregation. It does not independently validate per-item cycle time, production capacity, or throughput improvement. Any post-hoc duration reconstruction from the archived validation predictions must be identified separately as descriptive and must retain the same preprocessing and selection limitations.

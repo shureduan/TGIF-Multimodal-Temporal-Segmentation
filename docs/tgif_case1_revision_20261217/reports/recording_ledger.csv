@@ -1,0 +1,12 @@
+recording_id,station_id,video_path,clip_clock_start,clip_clock_end,raw_file_seconds,cached_analysis_seconds,anchors,fps,historical_2247_chunks,tail_rows,original_ros_parent_id,operator_id
+station1,station1,videodata/station1_144000_151000.mp4,14:40:00,15:10:00,1799.9982,1799.9982,13486,29.97002997002997,6,4,unavailable,unknown
+station2,station2,videodata/station2_124000_131146.mp4,12:40:00,13:11:46,1906.170933333333,1800.0,13486,29.97002997002997,6,4,unavailable,unknown
+station2_clip2,station2,videodata/station2_132843_135844.mp4,13:28:43,13:58:44,1800.9992,1800.0,13486,29.97002997002997,6,4,unavailable,unknown
+station3,station3,videodata/station3_135500_142500.mp4,13:55:00,14:25:00,1800.131666666667,1800.0,13486,29.97002997002997,6,4,unavailable,unknown
+station3_clip2,station3,videodata/station3_145747_152747.mp4,14:57:47,15:27:47,1799.931466666667,1799.931466666667,13486,29.97002997002997,6,4,unavailable,unknown
+station4,station4,videodata/station4_124000_131000.mp4,12:40:00,13:10:00,1799.9982,1799.9982,13486,29.97002997002997,6,4,unavailable,unknown
+station1_0_30,station1,videodata/station1_123251_130252.mp4,12:32:51,13:02:52,1800.5654333333334,1800.0,13486,29.97002997002997,6,4,unavailable,unknown
+station1_90_120,station1,videodata/station1_140251_143252.mp4,14:02:51,14:32:52,1800.7656333333334,1800.0,13486,29.97002997002997,6,4,unavailable,unknown
+station2_40_70,station2,videodata/station2_131426_134427.mp4,13:14:26,13:44:27,1800.9324666666666,1800.0,13486,29.97002997002997,6,4,unavailable,unknown
+station3_40_70,station3,videodata/station3_131335_134336.mp4,13:13:35,13:43:36,1800.9658333333334,1800.0,13486,29.97002997002997,6,4,unavailable,unknown
+station4_40_70,station4,videodata/station4_131349_134349.mp4,13:13:49,13:43:49,1800.265133333333,1800.0,13486,29.97002997002997,6,4,unavailable,unknown

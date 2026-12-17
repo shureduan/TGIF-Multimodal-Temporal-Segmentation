@@ -1,0 +1,210 @@
+{
+  "scope": "December 17 editorial handoff and frozen diagnostics; excludes this manifest itself",
+  "files": [
+    {
+      "path": "docs/tgif_case1_revision_20261217/ABLATION_PLAN_CN.md",
+      "bytes": 4314,
+      "sha256": "7bb319b230dc67b61a540a84b27e375de37cf9c23e50b3f7438da0b57ffb600d"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/FROZEN_DIAGNOSTICS_CN.md",
+      "bytes": 4993,
+      "sha256": "dc6fec9a2d66def2ab5b4fd5751c8ba7818aadf9f14f646d058e0d2274bf9434"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/README.md",
+      "bytes": 11816,
+      "sha256": "567d6e8876bdd1e24598fb5332a9df5c9c6a8a1285a27d5d7cfdfe29cfbedd7d"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/case1_legacy_method.dot",
+      "bytes": 3005,
+      "sha256": "1cb76c3b1d1d38712e5f2ff5f09b70700af01015769acfcc4ef96e1bc4f0aa01"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/case1_legacy_method.png",
+      "bytes": 1442689,
+      "sha256": "eb15d0beeb2af500c4d3cb4c7304462514cda94ffc73047954cf84c5c3f9ca62"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/case1_legacy_method.svg",
+      "bytes": 18452,
+      "sha256": "743b030f6b1a45b3da23960af30e46920554c098e36b9c353227c449f1db2d28"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/figure5_data.csv",
+      "bytes": 681,
+      "sha256": "9be6642b693e88ea403c4fa52290275592c903468520d01000b87ec23892f648"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/figure6_data.csv",
+      "bytes": 673,
+      "sha256": "9ab7bb8c480f8d4e14150e8083702eb4445b46f097d9e4f171d0450a0a4f1a59"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/frozen_diagnostic_differences.png",
+      "bytes": 136147,
+      "sha256": "7972780b1e8c590cd0e4ea08a37c8911347594fe9cd8d839bb41a373c1d128e5"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/frozen_diagnostic_differences.svg",
+      "bytes": 35626,
+      "sha256": "2f6c5b34c50d4cccc72564fe50112c35f437fb8c7c5536e521d5742ef749a831"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/historical_fig5_corrected.png",
+      "bytes": 389392,
+      "sha256": "ddb5af922307ed7fd4fadaed13705b965d55ecc1cf98203bdf50398ce3428e7c"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/historical_fig5_corrected.svg",
+      "bytes": 57145,
+      "sha256": "e527da29cd065d4929275f762a9be5e74ed9d728675406003967832e56d6718c"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/historical_fig6_corrected.png",
+      "bytes": 542068,
+      "sha256": "a8447981686a6fae68fb594642e07f18bb3c00ef91a253c58523d158be328eae"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/historical_fig6_corrected.svg",
+      "bytes": 98218,
+      "sha256": "2a30ddd1f5188a4b022d55e433765483eadf96b283f74d5235cc9854fbac8adb"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/frozen_diagnostics/by_chunk.csv",
+      "bytes": 15570,
+      "sha256": "48f5703488fd45a01df77c8c9344a77b96604eb89eea6b115d4786375413947f"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/frozen_diagnostics/by_split.csv",
+      "bytes": 5787,
+      "sha256": "0e6b9ef625a7cc2210e43fdbfe6a78d69ba1c7830d766760c31dff3c44a4cf48"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/frozen_diagnostics/summary.csv",
+      "bytes": 4470,
+      "sha256": "783c3e976eb3e2e116be968baa2f41c24b0302c35beb2a9b192c44c7257772be"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/frozen_diagnostics/verification.json",
+      "bytes": 2063,
+      "sha256": "a306c10fba8fd5339eb0249dfc34a7163e00216956d28d04ed9cd4d464aee97b"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/paper_handoff/case1_legacy_replacement.tex",
+      "bytes": 16095,
+      "sha256": "08104e69a155f1d4d609e2144f4013676f8aac24b411daa8fc8425f4d7c5ea04"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md",
+      "bytes": 9472,
+      "sha256": "bc253ff2ad2ace968b2e68b507957e9fe9ced3bb9b9ab4f6f62d047cb12d9580"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/paper_handoff/exploratory_duration_note.md",
+      "bytes": 2286,
+      "sha256": "ede364e2a843ee8b0aea7f07506008b45103ae9ae931706e12fdb39d224c2c7e"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/paper_handoff/references_verified.bib",
+      "bytes": 781,
+      "sha256": "633e033528da96a70d53ad78565c2f1c6ec0118d86d295eb6e3817725e01c737"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/chunk_ledger.csv",
+      "bytes": 3488,
+      "sha256": "2d005f49cf9f3459d2ab128eb8c31859311bc84e7b247ff5cbadc86c15930fce"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/confusion_full_frame.csv",
+      "bytes": 86,
+      "sha256": "dad808b12741730a3af82bd00ba7ba8c310c4347ee5b4f12e724abe1f5ca36cf"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/confusion_previous_dwa.csv",
+      "bytes": 86,
+      "sha256": "f6afb2c0f1b6238c6d8bbae62e6e5b77191acec01e8dde45c515c02a5d2cbea0"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/dwa_checkpoint_identity.csv",
+      "bytes": 550,
+      "sha256": "d0ea1912fa05989b22936d759404e40e1c9b5fda8904f0c102b81bf33514b00f"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/dwa_inference_replay.csv",
+      "bytes": 1346,
+      "sha256": "f91550047852bc5870896811b4b5cbb41663d3700fcd43b96ce69ab6ac1feeb3"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/dwa_replay_summary.json",
+      "bytes": 442,
+      "sha256": "faf965ad88d6e1ec35fedc61dcf83ba77dfb24bf04b4aed970304605e9fa7ae9"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/exploratory_chunk_durations.csv",
+      "bytes": 24618,
+      "sha256": "36b691ae7d5610fbf5a132510933cc36ce02b12dcc671fddb7c4e9f95baf1245"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/exploratory_duration_summary.csv",
+      "bytes": 365,
+      "sha256": "b1df828fe8888c91db99665ae0591e7928bc94d834c0515d5b69c325d8b75d46"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/frozen_diagnostic_plan.json",
+      "bytes": 1727,
+      "sha256": "5de27adb59530a9f96b3d1c02390f642471dd8b592ae0fc517d6e6e7cc4fde39"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/legacy_splits.json",
+      "bytes": 1164,
+      "sha256": "616ce85d12ae2d4aec8ebb32b132c85474ba85f3a74c8811b51ee5afabb8784d"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/metrics_by_chunk.csv",
+      "bytes": 7533,
+      "sha256": "f539423944e39059b1dc50ecdc886867d2d0f57471f6764525b7dd652f9eeff9"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/metrics_by_split.csv",
+      "bytes": 1276,
+      "sha256": "676a6a1fb3c2fe861343f110bafd12e803b47b9dff2ae5c432575a4a5b29d7e7"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/publication_validation.json",
+      "bytes": 636,
+      "sha256": "17606bfdece1a1b41d3a9f600555e050ef9326d9bc744a17a8719aa81ed1c16e"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/recording_ledger.csv",
+      "bytes": 1845,
+      "sha256": "b967a426c858a5602ee1483b3ed155f0d08c6d38f1bd31f3d6cf9f84891a5c4d"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/section_evidence.csv",
+      "bytes": 2445,
+      "sha256": "d1bcd532ed1f8ab319c13d5d8638353e8476355f03c29b25769b4f8d4fae1dc5"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/separate_protocol_audits.csv",
+      "bytes": 714,
+      "sha256": "fe0de2794b867efda96aa4092ffccb40819be769fad743fc8379b77afd7c758e"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/reports/three_model_summary.csv",
+      "bytes": 1772,
+      "sha256": "0c0a404d1043e1cdbb1ad95eb1fe5ce563ae19f786d67582768cda19db9f7d5b"
+    },
+    {
+      "path": "scripts/evaluate_tgif_frozen_diagnostics.py",
+      "bytes": 8579,
+      "sha256": "9f7245990882d0720d9999f553727337e9c9feb22d4af6e8094506e6d0692180"
+    },
+    {
+      "path": "scripts/plot_tgif_frozen_diagnostics.py",
+      "bytes": 2858,
+      "sha256": "ebc1101204e553f569a17fc3b7d69cfbf7b21607b1fd9c63c40b4c559be7793d"
+    }
+  ]
+}

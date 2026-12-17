@@ -158,14 +158,19 @@ Old v2 commands and checkpoint compatibility are retained in
 
 ## 6. TGIF result and runtime scope
 
-[handling_time_analysis/](../handling_time_analysis/) contains the three TGIF
-runtime stages, installation of laboratory model bundles and a generated-data
-demonstration.
-It accepts lab-supplied recordings and produces per-timestep predictions,
-activity intervals and handling-duration summaries. Optional labels are used
-only for post-hoc metrics. The six model bundles include paired preprocessing
-statistics and are checked by archive/file SHA-256 and strict state loading.
+Use [the saved DWA package](../tgif_dwa_reproducibility/) for the final TGIF Case 1.
+Its five checkpoints expect cached dual-ROI visual features and six vibration
+features. Process each historical 2,247-anchor chunk separately when reproducing
+the validation outputs. Private inputs are required.
 
-The original aggregate TGIF figures and their numerical annotations remain
-separate from these per-recording runtime outputs. Raw recordings, annotations,
-ROI calibrations and derived laboratory features are not public downloads.
+The [handling-time runtime](../handling_time_analysis/) additionally accepts raw
+recordings with externally supplied ROI and independent clock alignment. Select
+`--feature-set dwa6` and `--model tgif-dwa`. Its label-free runtime input contract
+does not describe historical upstream preprocessing, which used Sewing labels
+and interpolated gaps. Scores from historical caches are not guaranteed for
+new preprocessing. The older handling4 model remains a separate option.
+
+For inference-only checks of the archived model, see the
+[frozen diagnostic command](tgif_case1_revision_20261217/README.md#5-不训练诊断的复现).
+No training or calibration occurs. The [reporting contract](tgif_case1_revision_20261217/README.md)
+defines the permissible historical claims and the distinct stricter audit record.

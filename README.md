@@ -1,128 +1,99 @@
 # TGIF Multimodal Temporal Segmentation
 
-## Project overview
+This repository implements video–vibration activity segmentation and maintains
+separate TGIF and WEAR experiment records. The final **TGIF Case 1 system** is
+**dual-ROI VideoMAE + six vibration descriptors + two-round signal-driven DWA
+with a shared MS-TCN**. The earlier full-frame video system is a simpler
+reference configuration. A closer dual-ROI video comparator is also reported.
 
-Industrial activity segmentation assigns an action label to every point in a
-long recording. This project combines video with time-aligned vibration or
-inertial measurements and implements Dynamic Window Attention (DWA) with a
-shared MS-TCN in two successive rounds to produce dense temporal predictions.
-The repository presents confirmed TGIF study results together with a maintained WEAR training,
-inference, and evaluation baseline.
+**December 17 reporting revision:** start with the
+[Chinese chapter-by-chapter README](docs/tgif_case1_revision_20261217/README.md),
+[English manuscript replacements](docs/tgif_case1_revision_20261217/paper_handoff/case1_legacy_replacement.tex),
+and [captions and cross-section wording](docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md).
+No model was trained in this revision. Historical weights and data values are
+preserved. Overleaf has not been edited or compiled against its latest shared main.
 
-### TGIF code for handling-time analysis
-
-The three paper subsections now have independent runnable entry points in
-[handling_time_analysis/](handling_time_analysis/): **visual feature extraction**,
-**vibration feature extraction**, and **multimodal fusion/classification**.
-The folder includes pretrained-model setup, input/output contracts, and
-handling-duration outputs for use with laboratory recordings. The packaged TGIF
-head uses 256-D normalized residual fusion; the later WEAR models below have a
-separate two-round architecture.
-
-### Why dynamic sensor windows?
+## Final TGIF Case 1 model
 
 <p align="center">
-  <img src="assets/tgif_vibration_window_accuracy.png" width="68%" alt="Vibration classification accuracy for different temporal window lengths">
+  <img src="docs/tgif_case1_revision_20261217/figures/case1_legacy_method.svg" width="90%" alt="Historical TGIF pipeline with label-assisted upstream alignment and two rounds sharing one MS-TCN">
 </p>
 
-The vibration-only diagnostic exposes a temporal-support problem. Accuracy is
-36% below 2 seconds and 58% at 2–4 seconds, then rises to 82% at 4–8 seconds.
-The 94% result uses an oracle window close to the ground-truth action duration
-(about 9 seconds), which is not available during normal inference. A fixed
-window must therefore trade off noisy short measurements against windows that
-can span unrelated action states.
+A gated projection maps the global and fixed operator-ROI embeddings from
+1536 to 512 dimensions. Video queries read six-dimensional vibration values
+within selected supports. Each round concatenates the 512-D visual vector and
+6-D context and applies the same four-stage MS-TCN. The first round starts
+from approximately ±2 seconds; the second starts from detached predicted
+segments. The signal controller adjusts support in **both** rounds. The idle
+probe has beta=0 in these checkpoints.
+
+An unavailable sensor cache gives zero sensor context while retaining the
+multimodal classifier. Available historical caches contain interpolated gaps;
+their file-level masks do not establish genuine per-anchor raw coverage. The
+zero-context path is not the separately trained video baseline.
+
+- [Saved DWA inference code and five checkpoints](tgif_dwa_reproducibility/)
+- [Visual, vibration and fusion runtime entry points](handling_time_analysis/)
+  — select `--feature-set dwa6` and `--model tgif-dwa` for this model.
+- [Minimal ablation plan](docs/tgif_case1_revision_20261217/ABLATION_PLAN_CN.md)
+  and [completed frozen-weight diagnostics](docs/tgif_case1_revision_20261217/FROZEN_DIAGNOSTICS_CN.md)
+
+The older `handling4` runtime uses four sensor features and 256-D residual
+fusion; it is retained separately. WEAR v3/v4 below use different data,
+controllers and evaluation protocols. Their results are not TGIF ablations.
+
+## TGIF historical results and scope
+
+| Historical configuration | Accuracy (%) | Edit (0–100) | F1@0.50 (%) |
+|---|---:|---:|---:|
+| Full-frame video reference | 90.2374 | 90.1332 | 88.2958 |
+| Dual-ROI gated video reference | 91.2454 | 91.4634 | 88.5635 |
+| Final video + vibration DWA | 91.3132 | 90.2536 | 88.6456 |
+
+These are **retrospective, label-assisted, repeated segment-level validation**
+means. Each of five split seeds selects six validation chunks from 66; model
+initialization seed is always 0. The same validation data select checkpoints
+and provide reported scores. Sensor alignment used activity annotations before
+splitting, video normalization was shared, and same-recording/overlapping crops
+crossed partitions. These numbers are not independent deployment tests.
+
+The complete configurations also differ in ROI, gating and WEAR temporal-layer
+initialization. The +1.08-point Accuracy difference from full-frame video
+cannot be attributed to DWA; relative to dual-ROI video the difference is only
++0.07 points and Edit is lower. Neither statistical significance nor isolated
+component improvement is established.
 
 <p align="center">
-  <img src="assets/tgif_vibration_smoothing.png" width="100%" alt="Smoothed vibration RMS and ground-truth action intervals at two TGIF stations">
+  <img src="docs/tgif_case1_revision_20261217/figures/historical_fig5_corrected.svg" width="100%" alt="Historical full-frame and multimodal metrics, five split means and population SD; not an isolated ablation">
 </p>
 
-*Vibration RMS at stations 2 and 3 with 2-second raw measurements and 3/6-second
-smoothing. Background colors show the ground-truth sewing and handling
-intervals.*
-
-The traces show useful recurring sensor structure, but the appropriate temporal
-extent changes with the predicted action segment and its boundaries. This is
-the motivation for DWA: use an initial segmentation to define the sensor
-support, apply video-query local attention within that support, and let MS-TCN
-refine the dense action sequence.
-
-### TGIF video baseline
+*Bars average six chunks within each split, then five splits equally; error bars
+are population SD across those splits, not confidence intervals. All original
+values are retained. The dual-ROI comparator is additionally included in the
+table above and the full numerical record.*
 
 <p align="center">
-  <img src="assets/tgif_video_pipeline_overview.png" width="100%" alt="TGIF pure-video data processing and temporal segmentation pipeline">
+  <img src="docs/tgif_case1_revision_20261217/figures/historical_fig6_corrected.svg" width="100%" alt="Pooled historical confusion counts with repeated validation appearances and shared color scale">
 </p>
 
-The TGIF video baseline converts ROS bag recordings to MP4, obtains two visual
-ROIs, prepares rolling clips for VideoMAE feature extraction, and applies
-MS-TCN for action prediction. The multimodal model extends this temporal video
-path with aligned vibration evidence rather than replacing the video encoder.
+*Each matrix has 67,380 labeled prediction instances from 30 chunk appearances
+(27 distinct chunk IDs), retaining repeats. Rows are references and columns
+predictions; percentages are row-normalized. Counts do not denote independent
+observations. The historical preprocessing and selection limitations above apply.*
 
-## Overall pipeline
+[All six metrics, numerical inputs and revised captions](docs/results.md#tgif-sewing-dataset)
+are available. The former homepage's 91.9%/92.5% image annotations are
+[archived separately](docs/archive_tgif_original_display.md), not reused as this
+final model's results. Separate stricter workstation-held-out audits are retained
+in the [protocol ledger](docs/tgif_case1_revision_20261217/reports/separate_protocol_audits.csv);
+their lower video scores cannot be paired with historical 91.31% as fusion gains.
 
-<p align="center">
-  <img src="assets/overall_pipeline.svg" width="100%" alt="Overall multimodal temporal segmentation pipeline">
-</p>
-
-Video and sensor streams are prepared independently, aligned on a common time
-grid, and passed to DWA. In each round, the attended sensor context is
-concatenated with the video representation and passed to the shared MS-TCN.
-TGIF uses global/operator ROI VideoMAE features with vibration; WEAR uses I3D
-features with windowed IMU.
-
-## DWA pipeline
-
-We study two window strategies for choosing the temporal extent of sensor
-attention: **Segment-guided Window Attention (SWA)** uses the predicted action
-segment plus a fixed margin; **Sensor-driven DWA** inspects the signal and
-adapts the support itself. Both retain the same two-round multimodal backbone
-and background probe and are compared side by side below.
-
-The current WEAR model uses **sensor-driven window resizing before one-way
-attention**. Round 0 starts with a ±2-second seed. Round 1 starts with the
-previous round's detached predicted segment. In both rounds, sensor statistics
-control contraction and expansion before the video query reads the selected
-sensor keys and values.
-
-<p align="center">
-  <img src="assets/wear_signal_dwa.svg" width="100%" alt="Sensor-driven DWA: inspect sensor statistics, contract or expand support, then one-way video-to-sensor attention in both rounds">
-</p>
-
-The controller detects sensor changes, trims redundant support and expands
-unstable or undersampled windows. Its mean, energy and spectral descriptors
-are calibrated using the training subjects only. Attention uses **Video Q →
-Sensor K/V**; its weighted RAW600 context is concatenated with video and passed
-to the shared MS-TCN. A separate background probe adjusts the final logits.
-Training and inference use the same controller and attention path.
-
-SWA retains the original v2 checkpoint identifier `FINAL_MODEL`. The
-new DWA has no fixed margin or core/margin prior. Its serialized protocol ID
-remains `signal_adaptive_loso_v3_candidate` for checkpoint compatibility.
-Algorithm details, equations and code entry points are in
-[docs/method.md](docs/method.md).
-
-## TGIF results
-
-<p align="center">
-  <img src="assets/tgif_video_vs_multimodal.png" width="100%" alt="TGIF Video-only and Multimodal quantitative results">
-</p>
-
-On the TGIF sewing dataset, multimodal fusion improves accuracy from 91.9% to
-92.5%, Edit score from 89.7% to 91.4%, and Macro-F1 from 92.3% to 92.7%.
-Recall also increases for idle, sewing, and handling. These results indicate
-that vibration provides complementary information for video-based activity
-segmentation, with the largest reported gain observed in Edit score.
-
-<p align="center">
-  <img src="assets/tgif_timeline_seed43.png" width="100%" alt="TGIF seed 43 GT, Video-only, and Multimodal temporal predictions">
-</p>
-
-*Seed 43 on the concatenated good-vibration validation subset. Both panels span
-approximately 0–900 seconds and show GT, pure-video, and multimodal tracks.
-Green, red, and blue denote idle, sewing, and handling, respectively.*
-
-The two project-confirmed original figures are preserved without redrawing or
-changing their values. The full six-metric table is in
-[docs/results.md](docs/results.md).
+The final model was replayed over all 67,410 saved anchors with zero class
+mismatches. Inference-only interventions also retain all outcomes, including
+higher F1@0.50 when signal resizing is disabled. These diagnose a frozen model;
+they are not matched retrained ablations. This case supports a reproducible
+system illustration, not established unseen-workstation, cycle-time or capacity
+improvements. Reporting consistency does not certify experimental validity.
 
 ## WEAR results
 

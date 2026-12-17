@@ -1,0 +1,4 @@
+configuration,protocol,mean_accuracy_percent,training_seeds,interpretation,local_evidence_relative_path
+dual_roi_video_V,workstation-held-out; revised exclusions; fixed 150 epochs,72.3048461,0/1/2,retrospective audit; not paired with historical DWA,experiments/tgif_revision_2026-12-16_v2/reports/RESULTS_CN.md
+literal_full_frame_B0,workstation-held-out; fixed 150 epochs,58.6344631,0,diagnostic; not a confirmatory multi-seed result,experiments/tgif_baseline_diagnosis_2026-12-16_v1/DIAGNOSIS_CN.md
+literal_full_frame_B0_innercv,workstation-held-out; inner selection then refit,62.791548778054334,0,post-hoc development audit; not paired with historical DWA,experiments/tgif_baseline_innercv_v1/RESULTS_CN.md

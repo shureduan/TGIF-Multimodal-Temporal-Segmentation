@@ -1,0 +1,54 @@
+{
+  "seeds": [
+    41,
+    11,
+    43,
+    17,
+    53
+  ],
+  "model_seed": 0,
+  "segment_length_frames": 2247,
+  "validation_segments": {
+    "41": [
+      "station2_seg01",
+      "station2_seg03",
+      "station4_seg02",
+      "station1_0_30_seg02",
+      "station4_40_70_seg00",
+      "station4_40_70_seg04"
+    ],
+    "11": [
+      "station1_seg03",
+      "station2_seg04",
+      "station1_90_120_seg02",
+      "station3_40_70_seg03",
+      "station3_40_70_seg05",
+      "station4_40_70_seg04"
+    ],
+    "43": [
+      "station1_seg00",
+      "station3_seg02",
+      "station1_0_30_seg01",
+      "station3_40_70_seg00",
+      "station3_40_70_seg05",
+      "station4_40_70_seg05"
+    ],
+    "17": [
+      "station2_seg05",
+      "station3_seg03",
+      "station3_clip2_seg00",
+      "station1_90_120_seg00",
+      "station2_40_70_seg04",
+      "station4_40_70_seg01"
+    ],
+    "53": [
+      "station1_seg03",
+      "station2_clip2_seg03",
+      "station3_clip2_seg05",
+      "station4_seg05",
+      "station1_0_30_seg05",
+      "station2_40_70_seg05"
+    ]
+  },
+  "paired_prediction_sha256": "b4ac3fd10efcbd4e4bd3bd95657f20d8f7bd2fa8dec56d47d5d3939f8cc05fb8"
+}
