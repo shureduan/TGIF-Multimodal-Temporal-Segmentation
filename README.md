@@ -4,10 +4,10 @@ This repository implements video–vibration activity segmentation and maintains
 separate TGIF and WEAR experiment records. The final **TGIF Case 1 system** is
 **dual-ROI VideoMAE + six vibration descriptors + two-round signal-driven DWA
 with a shared MS-TCN**. The earlier full-frame video system is a simpler
-reference configuration. A closer dual-ROI video comparator is also reported.
+reference configuration. Additional historical comparators remain in the supplement.
 
 **December 17 reporting revision:** start with the
-[Chinese chapter-by-chapter README](docs/tgif_case1_revision_20261217/README.md),
+[Complete manuscript revision README](docs/tgif_case1_revision_20261217/README.md),
 [English manuscript replacements](docs/tgif_case1_revision_20261217/paper_handoff/case1_legacy_replacement.tex),
 and [captions and cross-section wording](docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md).
 No model was trained in this revision. Historical weights and data values are
@@ -35,8 +35,8 @@ zero-context path is not the separately trained video baseline.
 - [Saved DWA inference code and five checkpoints](tgif_dwa_reproducibility/)
 - [Visual, vibration and fusion runtime entry points](handling_time_analysis/)
   — select `--feature-set dwa6` and `--model tgif-dwa` for this model.
-- [Minimal ablation plan](docs/tgif_case1_revision_20261217/ABLATION_PLAN_CN.md)
-  and [completed frozen-weight diagnostics](docs/tgif_case1_revision_20261217/FROZEN_DIAGNOSTICS_CN.md)
+- [Single fixed-versus-dynamic attention comparison](docs/tgif_case1_revision_20261217/WINDOW_ATTENTION_ABLATION.md)
+- [Supplementary historical comparisons](docs/tgif_case1_revision_20261217/HISTORICAL_DIAGNOSTICS.md)
 
 The older `handling4` runtime uses four sensor features and 256-D residual
 fusion; it is retained separately. WEAR v3/v4 below use different data,
@@ -47,7 +47,6 @@ controllers and evaluation protocols. Their results are not TGIF ablations.
 | Historical configuration | Accuracy (%) | Edit (0–100) | F1@0.50 (%) |
 |---|---:|---:|---:|
 | Full-frame video reference | 90.2374 | 90.1332 | 88.2958 |
-| Dual-ROI gated video reference | 91.2454 | 91.4634 | 88.5635 |
 | Final video + vibration DWA | 91.3132 | 90.2536 | 88.6456 |
 
 These are **retrospective, label-assisted, repeated segment-level validation**
@@ -59,9 +58,9 @@ crossed partitions. These numbers are not independent deployment tests.
 
 The complete configurations also differ in ROI, gating and WEAR temporal-layer
 initialization. The +1.08-point Accuracy difference from full-frame video
-cannot be attributed to DWA; relative to dual-ROI video the difference is only
-+0.07 points and Edit is lower. Neither statistical significance nor isolated
-component improvement is established.
+cannot be attributed to DWA. Neither statistical significance nor isolated
+component improvement is established. Earlier comparator results remain in the
+[supplementary historical record](docs/tgif_case1_revision_20261217/HISTORICAL_DIAGNOSTICS.md).
 
 <p align="center">
   <img src="docs/tgif_case1_revision_20261217/figures/historical_fig5_corrected.svg" width="100%" alt="Historical full-frame and multimodal metrics, five split means and population SD; not an isolated ablation">
@@ -69,8 +68,7 @@ component improvement is established.
 
 *Bars average six chunks within each split, then five splits equally; error bars
 are population SD across those splits, not confidence intervals. All original
-values are retained. The dual-ROI comparator is additionally included in the
-table above and the full numerical record.*
+values are retained. Supplementary comparator results are preserved separately.*
 
 <p align="center">
   <img src="docs/tgif_case1_revision_20261217/figures/historical_fig6_corrected.svg" width="100%" alt="Pooled historical confusion counts with repeated validation appearances and shared color scale">
@@ -88,12 +86,29 @@ final model's results. Separate stricter workstation-held-out audits are retaine
 in the [protocol ledger](docs/tgif_case1_revision_20261217/reports/separate_protocol_audits.csv);
 their lower video scores cannot be paired with historical 91.31% as fusion gains.
 
-The final model was replayed over all 67,410 saved anchors with zero class
-mismatches. Inference-only interventions also retain all outcomes, including
-higher F1@0.50 when signal resizing is disabled. These diagnose a frozen model;
-they are not matched retrained ablations. This case supports a reproducible
-system illustration, not established unseen-workstation, cycle-time or capacity
-improvements. Reporting consistency does not certify experimental validity.
+## TGIF fixed-versus-dynamic attention comparison
+
+The single active comparison uses the same saved weights without retraining.
+Fixed attention has one approximately ±2-second window, no sensor-driven resizing
+and no second-pass prediction-based window selection. Dynamic attention retains
+the original two passes. Both retain learned video-to-vibration attention.
+
+| Frozen inference path | Accuracy (%) | Edit | F1@0.50 (%) |
+|---|---:|---:|---:|
+| Fixed-window attention, one pass | 91.4007 | 90.5966 | 88.7764 |
+| Dynamic-window attention, two passes | 91.3132 | 90.2536 | 88.6456 |
+
+Fixed inference is slightly higher; this comparison does not demonstrate a dynamic
+advantage. It changes complete inference paths, not independently trained models.
+The [full comparison](docs/tgif_case1_revision_20261217/WINDOW_ATTENTION_ABLATION.md)
+reports all six metrics and limits. Earlier diagnostics remain archived rather
+than being relabeled as this fixed control.
+
+The dynamic model reproduces all 67,410 saved predictions exactly. The fixed
+path passed one-round and fixed-support checks, with no predicted-segment
+reselection. No training occurred. This case supports a retrospective system
+illustration; independent generalization and cycle-time/capacity improvements
+are not established. Reporting consistency does not certify experimental validity.
 
 ## WEAR results
 

@@ -1,0 +1,13 @@
+cohort,variant,metric,mean,population_sd,mean_difference_vs_dynamic
+all_historical_validation,dynamic_two_round,accuracy,91.31317273831152,1.4786605894346396,0.0
+all_historical_validation,dynamic_two_round,macro_f1,64.49474495505305,5.632562500551065,0.0
+all_historical_validation,dynamic_two_round,edit,90.25357947108013,4.215641902467877,0.0
+all_historical_validation,dynamic_two_round,f1_10,92.21668349275329,3.471656856295811,0.0
+all_historical_validation,dynamic_two_round,f1_25,91.76196174391389,3.9533747217748396,0.0
+all_historical_validation,dynamic_two_round,f1_50,88.64558076917436,3.5168408043359856,0.0
+all_historical_validation,fixed_single_round,accuracy,91.40069684452723,1.389105060851472,0.0875241062156988
+all_historical_validation,fixed_single_round,macro_f1,64.55327331545388,5.557542854030776,0.058528360400813995
+all_historical_validation,fixed_single_round,edit,90.59664373440302,3.5225932071036445,0.34306426332288426
+all_historical_validation,fixed_single_round,f1_10,92.4921216934886,2.9179347755816742,0.2754382007353115
+all_historical_validation,fixed_single_round,f1_25,92.16499165118827,3.1454079356001774,0.4030299072743901
+all_historical_validation,fixed_single_round,f1_50,88.77639788640913,3.088015336518335,0.13081711723476985

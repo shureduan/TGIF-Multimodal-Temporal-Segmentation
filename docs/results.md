@@ -11,10 +11,9 @@ and [figure captions](tgif_case1_revision_20261217/paper_handoff/cross_section_a
 | Configuration | Accuracy (%) | Edit | F1@0.50 (%) |
 |---|---:|---:|---:|
 | Full-frame video | 90.2374 | 90.1332 | 88.2958 |
-| Dual-ROI gated video | 91.2454 | 91.4634 | 88.5635 |
 | Video + vibration DWA | 91.3132 | 90.2536 | 88.6456 |
 
-[All six metrics and population SD](tgif_case1_revision_20261217/reports/three_model_summary.csv)
+[Main comparison metrics and population SD](tgif_case1_revision_20261217/reports/main_comparison.csv)
 use per-chunk scores, then six-chunk split means, then five equally weighted
 split means. These are repeated 60/6 validation draws, not disjoint test folds;
 split seeds differ, model seed remains 0. The fixed-three-class chunk Macro-F1
@@ -39,8 +38,13 @@ The earlier 91.9%/92.5% [homepage display](archive_tgif_original_display.md)
 remains archived, not the final model's quantitative evidence. Lower scores from
 [separate stricter video audits](tgif_case1_revision_20261217/reports/separate_protocol_audits.csv)
 are preserved and must not be paired with this historical multimodal score.
-[Completed frozen diagnostics](tgif_case1_revision_20261217/FROZEN_DIAGNOSTICS_CN.md)
-are post-hoc inference interventions, not independently retrained ablations.
+The single [fixed-versus-dynamic comparison](tgif_case1_revision_20261217/WINDOW_ATTENTION_ABLATION.md)
+uses one fixed pass with no reselection versus the original two dynamic passes,
+under identical frozen weights. Fixed Accuracy / Edit / F1@0.50 are
+91.4007 / 90.5966 / 88.7764; dynamic values are 91.3132 / 90.2536 / 88.6456.
+It does not demonstrate a dynamic advantage or compare independently trained
+architectures. [Earlier comparators and diagnostics](tgif_case1_revision_20261217/HISTORICAL_DIAGNOSTICS.md)
+remain supplementary historical evidence.
 
 ## WEAR
 

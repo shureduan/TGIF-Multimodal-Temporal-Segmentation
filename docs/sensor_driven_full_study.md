@@ -107,10 +107,10 @@ the complete v2 baselines. Use `--workers 3 --mps-folds 2 4 6 8 10 12 14 16 18`
 for the reference mixed CPU/MPS assignment; omit `--mps-folds` for a
 CPU-only study. New methods inherit the baseline study's fold-device mapping.
 
-The runner writes `status.json`, per-job logs and `进度.txt`. Once training is
+The runner writes `status.json`, per-job logs and `progress.txt`. Once training is
 complete it performs inference, validates all 594 method/subject/seed records,
 computes component diagnostics and paired tests, and creates nine PNG figures
 plus `WEAR_sensor_DWA_full_comparison.pdf`. Numerical sources and checksums live
-in `source_data/`. `先看这里.txt` and `review_conclusions.json` summarize the
+in `source_data/`. `START_HERE.txt` and `review_conclusions.json` summarize the
 outcome, including limitations. PDF pages are also rendered for final visual
 review before any publication decision.

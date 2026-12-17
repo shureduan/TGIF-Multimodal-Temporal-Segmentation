@@ -1,0 +1,39 @@
+{
+  "status": "PASSED",
+  "trained_models": 0,
+  "optimizer_steps": 0,
+  "new_attention_comparisons": 1,
+  "active_variants": [
+    "fixed_single_round",
+    "dynamic_two_round"
+  ],
+  "current_tree_text_files_scanned": 243,
+  "non_english_CJK_text_files": [],
+  "relative_links_checked": 99,
+  "broken_links": [],
+  "main_table_configurations": [
+    "full_frame",
+    "previous_dwa"
+  ],
+  "main_table_metrics_unchanged": true,
+  "all_six_attention_metrics_recomputed": true,
+  "fixed_support_anchor_checks": 67410,
+  "fixed_single_round_checks": 30,
+  "fixed_reselection_guard": "PASSED",
+  "dynamic_archived_prediction_disagreements": 0,
+  "checkpoint_and_normalization_hashes_verified": 6,
+  "language_only_source_structure_check": "PASSED",
+  "prior_numerical_records_unchanged": true,
+  "final_DWA_model_code_unchanged": true,
+  "figure_visually_reviewed": true,
+  "overleaf_modified": false,
+  "latest_shared_main_read": false,
+  "shared_main_compiled": false,
+  "handling_pipeline_tests": {
+    "passed": 20,
+    "failed": 0,
+    "command": "python -m unittest discover -s tests -v",
+    "working_directory": "handling_time_analysis",
+    "note": "Initial invocation from repository root could not import pipeline; rerun from the documented package directory passed."
+  }
+}

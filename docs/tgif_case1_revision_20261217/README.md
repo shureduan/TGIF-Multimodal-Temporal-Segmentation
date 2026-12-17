@@ -1,133 +1,309 @@
-# TGIF Case 1：最终多模态版本与逐章修订说明
+# TGIF Case 1: complete manuscript revision guide
 
-**最终研究对象确定为视频＋振动、两轮信号驱动 DWA＋共享 MS-TCN。** 本目录统一代码、历史实验、章节、图表及结论的对应关系。无需重新训练；原模型权重不变。全帧纯视频作为早期简化方案参照，但完整的旧视频模型也必须披露。
+The final Case 1 system is **video plus vibration with two-round dynamic-window
+attention and a shared MS-TCN**. The main results table compares the full-frame
+video baseline with this final multimodal system. The single active attention
+comparison is **fixed-window, one-pass attention versus dynamic-window, two-pass
+attention**, evaluated using the existing frozen checkpoints.
 
-可完成的是**实现、数值与陈述的一致性审计**。旧实验的标签辅助同步、相关划分及验证集选模仍然存在；文字修改不能消除这些依赖，不能保证独立性能审计或期刊审稿通过。论文应将 Case 1 定位为 **retrospective system illustration with historical segment-level validation**。若中心主张仍是“独立测试证明多模态/DWA有效”，本轮证据不足，需收窄主张或另做合格实验。
+This guide aligns the manuscript, code, figures and saved experimental record.
+No model was retrained for this revision. “Revised multimodal system” refers to
+the clarified description and reporting of the saved implementation; it must
+not imply newly trained weights or a newly validated preprocessing pipeline.
+Overleaf has not been edited, and the latest shared main file has not been read
+or compiled. The English replacement text is a merge-ready draft, not a claim
+that the shared manuscript has already been updated.
 
-## 1. 全文统一的版本与口径
+## 1. One consistent account throughout the paper
 
-| 项目 | 本次 Case 1 使用的口径 |
+| Item | Required Case 1 description |
 |---|---|
-| 最终多模态配置 | 2026-11-12 保存的六特征 TGIF DWA；双路 VideoMAE → 门控 1536→512；振动上下文 6；拼接 518；四阶段 MS-TCN；两轮共享参数；probe beta=0 |
-| 实际第一轮 | 以约 ±2 秒为候选窗，仍执行信号调窗；不是固定窗消融 |
-| 实际第二轮 | 第一轮预测的同类连续段作为候选窗，停止梯度，再调窗、注意力、共享分类器 |
-| 纯视频简化参照 | 全帧 768→512＋MS-TCN，从头训练；“简化”指输入/融合路径，不意味着弱模型或可故意降低基线 |
-| 补充视频参照 | 双 ROI 门控视频，视觉路径更接近最终模型；必须同时保留以免选择性比较 |
-| 数据单位 | 四个不同工位、11 个视频/裁剪 ID、66 个 2,247 锚点块；约五分钟，不是 66 个独立录像 |
-| 验证 | 五次重复 60/6 片段划分；划分种子 41/11/43/17/53，模型初始化种子始终 0；没有单独最终测试集 |
-| 归一化与同步 | 共享旧视觉归一化文件；振动统计来自处理后的训练片段，但上游整段 Sewing 标签已参与估偏移/选缓存 |
-| 缺失振动 | 无缓存时传全假掩膜、上下文为零，保留视频分类；已有缓存内部旧空缺曾零填充/插值，不能声称逐锚点真实缺失已全部排除 |
-| 结果汇总 | 每块先计算指标 → 每次划分六块等权平均 → 五次划分等权均值及总体 SD（ddof=0） |
-| 正确定位 | 可复现的历史系统配置结果；不声称独立部署性能、跨工位泛化或单组件因果增益 |
+| Final multimodal system | Two cached 768-D VideoMAE streams; learned gated projection 1536→512; six vibration descriptors; video-query attention; 512+6=518-D classifier input; two shared rounds; probe beta=0 |
+| Main video baseline | Global/full-frame VideoMAE 768→512 followed by MS-TCN, trained from scratch; a simpler input/fusion pipeline |
+| Dynamic first pass | Approximately ±2-second candidate support, then signal-driven resizing and attention |
+| Dynamic second pass | Detached first-pass predicted segment supplies the candidate; resize, attend and apply the same MS-TCN again |
+| Fixed attention control | One pass with an approximately ±2-second fixed support; no signal-driven resizing, second pass or predicted-segment reselection |
+| Control's training status | Existing DWA weights reused at inference; not a separately trained fixed-window model |
+| Data units | Four distinct workstations, 11 recording/crop IDs, six 2,247-anchor chunks per ID: 66 approximately five-minute chunks |
+| Historical validation | Five repeated 60/6 training/validation draws; split seeds 41/11/43/17/53; model initialization seed always 0; no separate final test |
+| Checkpoint choice | Highest mean per-chunk validation F1@0.50 over a 150-epoch training budget; that same validation set provides reported scores |
+| Historical preprocessing | Whole-recording Sewing annotations assisted alignment/cache selection before splitting; shared visual normalization; processed sensor statistics fitted from training chunks |
+| Missing sensor behavior | Missing cache → all-false mask and zero sensor context; existing caches contain historically filled/interpolated gaps without a trustworthy raw-gap mask |
+| Statistical unit | Per-chunk metrics → six-chunk split mean → mean and population SD across five splits |
+| Evidence scope | Retrospective system illustration and descriptive historical validation; no independent deployment or isolated component-efficacy claim |
 
-本仓库还保留 **handling4（256维残差融合）** 和 **WEAR v3/v4**。它们是不同配置，不应套用本 Case 1 的六特征、518维及两轮训练描述，也不能借用 WEAR 的独立划分/消融证据证明 TGIF 成立。
+The earlier four-feature, 256-D residual-fusion `handling4` model and the WEAR
+v3/v4 studies remain separate configurations. Do not combine their dimensions,
+preprocessing, evaluation protocols or component results with this Case 1.
 
-## 2. 可引用的历史结果
+## 2. Main results table: video baseline versus final multimodal system
 
-| 配置 | Accuracy (%) | Edit (0–100) | F1@0.50 (%) | 用途 |
-|---|---:|---:|---:|---|
-| 全帧纯视频 | 90.2374 | 90.1332 | 88.2958 | 简化系统参照 |
-| 双 ROI 门控纯视频 | 91.2454 | 91.4634 | 88.5635 | 更接近最终视觉路径的补充参照 |
-| 最终视频＋振动 DWA | 91.3132 | 90.2536 | 88.6456 | 最终多模态系统配置 |
+| Historical configuration | Accuracy (%) | Edit (0–100) | F1@0.50 (%) |
+|---|---:|---:|---:|
+| Full-frame video baseline | 90.2374 | 90.1332 | 88.2958 |
+| Final video + vibration DWA | 91.3132 | 90.2536 | 88.6456 |
 
-完整六指标及总体 SD 见 [three_model_summary.csv](reports/three_model_summary.csv)。多模态相对全帧 Accuracy 高 **1.0757 个百分点**，相对双 ROI 高 **0.0678 个百分点**；相对后者 Edit 低约 1.21。不能将这些配置差异写成“DWA 显著提升”。多模态最低一次划分 Accuracy 为 88.4809%，不是每次均超过 90%。
+Use this two-row table in the main comparison. The corresponding differences
+are +1.0757 Accuracy percentage points, +0.1203 Edit units and +0.3498 F1@0.50
+percentage points. These are differences between complete historical system
+configurations. ROI inputs, gating, vibration, fusion and temporal initialization
+change together; the differences cannot be attributed specifically to DWA.
 
-旧首页的 **91.9%/92.5%** 来自另一张早期图的标注，未映射为本轮保存权重对应的同一实验，现仅作历史材料保留。不得与本表混用。严格留工位审计的双 ROI 视频 **72.30%** 及另外两项较低的旧结构重跑，也保留在 [单独协议记录](reports/separate_protocol_audits.csv)；它们不能与旧多模态 91.31% 配对计算增益。
+The [main numerical table](reports/main_comparison.csv) includes all six metrics
+and population SD. The [supplementary historical record](HISTORICAL_DIAGNOSTICS.md)
+preserves the earlier dual-ROI comparator, previous inference diagnostics and
+separate stricter protocols. The visually closer dual-ROI comparator already
+performs similarly; simplifying the main display does not remove this limitation.
 
-五份旧 DWA 权重重放了 67,410 个锚点，与存档预测类别 **零差异**；其中有效标签 67,380。重放证明数值可复现，不证明划分独立。全帧与双 ROI 视频权重也已在本地前一轮审计中重放核对。这里不重新训练或更新权重。
+The former homepage's 91.9%/92.5% image annotations are a different, unlinked
+historical display, not these saved models' results. Do not mix those figures
+with this table. The 91.31% multimodal value is a five-split mean, not a guarantee
+that every split exceeds 90% or that unseen-workstation performance exceeds 90%.
 
-## 3. 每章具体修改意见
+## 3. The single attention comparison
+
+| Frozen inference path | Accuracy (%) | Edit (0–100) | F1@0.50 (%) |
+|---|---:|---:|---:|
+| Fixed-window attention, one pass | 91.4007 | 90.5966 | 88.7764 |
+| Dynamic-window attention, two passes | 91.3132 | 90.2536 | 88.6456 |
+
+The fixed path keeps learned attention, the visual projection and the classifier,
+but uses a constant 15-anchor radius and executes only one pass. Its window is
+never reselected from predictions. The dynamic path is the unchanged saved
+model. Both use identical checkpoints, preprocessing and validation chunks.
+
+Fixed-window inference is slightly higher in this comparison. Report that
+outcome; it does not demonstrate a dynamic-window advantage. Because no control
+was independently trained, call this a **frozen-model fixed-versus-dynamic
+attention comparison**, or explicitly qualify it as an **inference-only ablation**.
+It changes pass count, predicted-segment reselection and signal resizing together.
+It does not isolate one of those mechanisms or establish causal training effects.
+
+The [complete comparison](WINDOW_ATTENTION_ABLATION.md) includes all six metrics,
+SD, the exact implementation, verification and a manuscript-ready paragraph.
+The earlier two-pass `no_resize` variant is archived and must not be renamed
+as this one-pass fixed-window control. No other new ablation was run in this revision.
+
+## 4. Section-by-section changes
 
 ### 4.1.1 Data collection
 
-- 列四工位、11 个裁剪 ID 和 66 块的映射。使用 [录像台账](reports/recording_ledger.csv) 与 [66 块台账](reports/chunk_ledger.csv)，不要把块数当独立采集次数。
-- 每个 ID 原缓存 13,486 锚点，历史保留 6×2,247，尾部舍弃 4；说“约五分钟”。
-- 说明 ROS bag 已丢失；采集 session、操作员独立性和完整母录像关系尚不能证实。已有同源、重叠裁剪不隐去。
-- 活动标签是分类参考；没有独立单件周期边界或产能真值就不写这些已被验证。
+State the four workstations, 11 recording/crop identifiers and 66 computational
+chunks. Include the [recording ledger](reports/recording_ledger.csv) and
+[chunk ledger](reports/chunk_ledger.csv) in the supplement. Each ID has 13,486
+cached anchors; the historical loader uses 6×2,247 and discards four trailing
+anchors. The chunks are approximately five minutes, not exactly 300 seconds
+and not 66 independently acquired recordings.
+
+The original ROS bags are unavailable. Do not invent acquisition-session,
+operator-independence or complete source-video metadata. Describe known
+same-source and overlapping crops. Activity labels are the reference for
+classification; no independent item-level cycle boundaries or production-capacity
+measurements are evaluated in this case.
 
 ### 4.1.2 Visual feature extraction
 
-- 全帧和固定 operator ROI 各 768 维；ROI 来自保存的自动人框聚合配置，不是逐帧手部追踪，也不是另外的腕点工作区 ROI。
-- 16 帧居中采样、采样间隔与锚点步长均为 4 个源帧；约 7.49 锚点/秒。说明是离线分析。
-- 门控后 1536→512 为可训练投影；删去 PCA、独立两路各 256 维等不匹配描述。
-- 缓存提取配置的完整同质性未证实；视觉归一化拟合来源不完整。写“使用已保留缓存”，不写“所有输入已端到端重新复现”或“每折仅训练集拟合”。
+Describe the global/full-frame stream and one fixed operator ROI per video,
+each producing 768-D cached VideoMAE embeddings. The operator ROI comes from
+saved automatic person-detection aggregation, not frame-by-frame hand tracking.
+The separate wrist-derived work-area ROI is not this input.
+
+Describe centered 16-frame clips, four-source-frame sampling interval and
+four-frame anchor stride, approximately 7.49 anchors/s. Centered features and
+noncausal temporal convolutions make the method offline. The learned multimodal
+gated projection maps 1536→512, not PCA or two independent 256-D projections.
+The full-frame baseline uses 768→512 without the second ROI.
+
+State that the experiment consumes retained caches. Full homogeneity of all
+historical extractor settings has not been established. The fixed visual
+mean/std file was reused across splits and its full fitting-data provenance is
+unavailable; do not claim split-exclusive normalization or a newly reproduced
+end-to-end extraction pipeline.
 
 ### 4.1.3 Vibration feature extraction
 
-- 写明按 CSV 文件名分钟起点和文件内时间差重建名义 500 Hz 时钟，不能称硬件同步。
-- 整段 Sewing 标签相关性估偏移、缓存筛选发生在后续划分之前；明确这是历史标签辅助预处理。
-- 使用英文替换稿中的六特征公式、Hann FFT 归一化、频带端点、epsilon 和单位；不是标定 PSD。
-- 区分两秒 FFT 特征窗与 DWA 注意力窗。DWA 对预计算六特征选窗，不是每次动态区间都重算原始 FFT。
-- 如实写历史缺失值零填充、特征插值与文件级可用掩膜。新运行入口支持严格逐行掩膜，不代表旧分数已采用该策略。
+Describe the implemented historical clock reconstruction: nominal 500 Hz,
+CSV filename minute origin and within-file timestamp differences. It is not
+verified hardware synchronization. Alignment maximized correlation with
+whole-recording Sewing annotations before the later train/validation split,
+and cache eligibility also depended on that process. Disclose this directly
+in the methods section rather than only in limitations.
 
-### 4.1.4 Multimodal fusion
+Use the equations in the [English replacement](paper_handoff/case1_legacy_replacement.tex):
+acceleration magnitude after count scaling, centered two-second baseline
+subtraction, a 1,000-sample Hann FFT window, and six descriptors: dynamic RMS,
+log 20–40-Hz energy, three band-to-total ratios and normalized dominant frequency.
+Preserve the frequency endpoints, normalization, epsilon and units. The power
+values are implementation-specific FFT proxies, not calibrated PSD estimates.
 
-- 依据新方法图重写两轮，共享注意力和 MS-TCN；Video Q、Sensor K/V、128维 Q/K、6维原始值上下文、512+6=518。
-- 第一轮也调窗；第二轮用预测段，非真值段。不能据此把上游标签辅助对齐称为无标签流程。
-- 无传感器上下文保留视频通路，但不等同于独立训练的纯视频基线。
-- 列明四阶段、每阶段八层、64通道、训练 dropout 0.1、150轮上限、Adam 5e-4 等实际配置。
-- 说明多模态从 WEAR 迁移兼容时间残差层，全帧/旧双 ROI 视频从头训练；这也是比较中的混杂因素。历史损失是 raw-logit 差分平滑变体，不冒称未修改的原始 MS-TCN 损失。
+Separate the **two-second FFT extraction window** from the **attention support**.
+DWA selects and weights precomputed sensor-feature rows; it does not recompute
+raw-signal FFT features over each predicted activity interval.
 
-### 4.1.5 Results
+Explain historical missing-sample zero filling and feature-row interpolation.
+An available cache was marked valid throughout; absent caches were fully masked.
+The current runtime can accept explicit per-row masks, but this capability
+must not be retrospectively attributed to the saved validation preprocessing.
 
-- 改为五次重复片段验证；按 Idle 占比分层，每次 60 训练/6 验证，同一验证集选最高 F1@0.50 轮次并报分。
-- 明示所有 30 次验证块出现均有同录像训练块，且两次出现存在已知物理重叠；没有独立最终测试。
-- 定义固定三类 Macro-F1，缺席类零分；Edit score 越高越好；IoU 阈值 0.10/0.25/0.50。历史未知标签先删除，可能拼接段，不能冒用后来的保留空缺评分口径。
-- 报三配置表及均值/总体 SD。Accuracy 高而逐块 Macro-F1 较低可由类别缺席与固定三类规则造成，不能换口径只为分数更好看。
-- 混淆矩阵 67,380 为重复预测实例，30 次出现只有 27 个不同块 ID；不是独立样本量。
+### 4.1.4 Multimodal fusion and classification
 
-### Case 1 方法图
+Rewrite this section around the actual two-round model. Video supplies queries;
+vibration supplies keys and six-dimensional unprojected values. Q/K have
+128 dimensions and cosine-score attention. Concatenate the 512-D visual vector
+and 6-D context into 518 dimensions before the shared four-stage MS-TCN.
 
-使用 [case1_legacy_method.svg](figures/case1_legacy_method.svg) 或 PNG。该图已移除占位语，画出共享分类器、两轮及上游标签辅助对齐；不得裁掉这条预处理分支后声称系统独立于标签。
+Round 1 starts from an approximately ±2-second candidate support and performs
+signal-driven resizing. Round 2 starts from the detached first-round predicted
+segment and repeats resizing, attention and the same classifier. There is no
+separate video pre-classifier in this model, and no true activity segment is
+fed to these forward passes. Upstream label-assisted synchronization remains
+a separate label dependency that must still be stated.
 
-### Figure 5–6
+Missing sensor context becomes zero while the visual classification path remains.
+This fallback is not the separately trained full-frame baseline. The idle probe
+has beta=0 and contributes no logit correction in the saved checkpoints.
 
-- 使用 [修订 Figure 5](figures/historical_fig5_corrected.svg) 和 [修订 Figure 6](figures/historical_fig6_corrected.svg)，原始数值/计数保留，附 CSV。
-- Figure 5 从零起纵轴；误差线是五次划分总体 SD，不是置信区间。图注说明配置差异与验证依赖；正文或补充表同时保留双 ROI 参照。
-- Figure 6 共用色标，行参考、列预测、行归一化，明确重复计数。
-- 旧 station3 30 分钟示例在 split 43 中只有 seg02 是验证，其余是训练。需标注区间或只展示该验证块；不得写整段未见视频测试。
+Report four stages, eight residual layers per stage, 64 channels, training
+dropout 0.1, Adam learning rate 0.0005, 150-epoch budget, 30-epoch step decay,
+model seed 0 and the implemented raw-logit temporal smoothing variant. Explain
+that multimodal temporal residual layers were initialized from WEAR, whereas
+the main full-frame baseline was trained from scratch.
 
-### Abstract / Discussion / Conclusion
+Describe the one-pass fixed control in a separate paragraph or 4.1.5 subsection,
+using the exact definition in Section 3 above. Never describe the original
+first pass alone as fixed: its signal resizing is enabled.
 
-- 贡献写成视频振动集成、可复现活动时间线、两轮共享分类器的实现案例。
-- 摘要若出现 90.24%/91.31%，同句说明 retrospective / label-assisted segment-level validation。推荐摘要不以这些分数作主性能证据。
-- 删除“已证明 DWA 显著增益”“未见工位超过90%”“单件周期或产能提升已经验证”等缺乏对应证据的主张。
-- 总时长聚合是可能的中间件输出，不能等同于单件生产周期。补充时长复算只作为 [事后描述性分析](paper_handoff/exploratory_duration_note.md)。
-- Case 2 按自身证据单列；不要用“两个案例都独立测试”之类总括句。
+### 4.1.5 Validation protocol and results
 
-## 4. 给学长的可直接合并材料
+Use **historical repeated segment-level validation**. Explain the Idle-fraction
+stratification, five 60/6 draws, validation checkpoint selection and absence of
+an independent final test. All 30 validation appearances have other chunks
+from the same recording in training; two appearances have identified physical
+overlap with training crops. Five split seeds are not five model initialization
+seeds, five independent workstations or five disjoint cross-validation folds.
 
-- [4.1.1–4.1.5 英文替换 TeX](paper_handoff/case1_legacy_replacement.tex)
-- [摘要、讨论、结论、图注与全文检索表](paper_handoff/cross_section_and_captions.md)
-- [必要消融与不训练诊断方案](ABLATION_PLAN_CN.md)
-- [旧权重冻结诊断结果](FROZEN_DIAGNOSTICS_CN.md)
-- [逐项源证据及 SHA-256](reports/section_evidence.csv)
+Define Accuracy, fixed-three-class Macro-F1, Edit score and F1 at IoU thresholds
+0.10/0.25/0.50. Absent classes receive zero F1 in each chunk; this helps explain
+why Macro-F1 is much lower than Accuracy. Edit is a higher-is-better normalized
+score. The historical scorer removes unknown-label positions before segment
+construction, potentially joining runs across gaps. Do not silently substitute
+the later gap-preserving metric definition while retaining old numbers.
 
-Overleaf 未直接修改，最新共享主稿未成功接入，未对其整稿编译。上述内容是有运行证据支持的合并稿；合并时保留主稿章节层级、标签、Case 2 与参考文献。仓库更正了首页及相关说明，旧图与旧模型留档，不覆盖原历史数据。
+Present the two-row main table, followed by the separate fixed-versus-dynamic
+inference comparison. Explain the configuration-level nature of the first and
+the frozen-weight nature of the second. Include a supplementary link to the
+historical comparator record; do not imply that all alternative video results
+were absent or that component superiority was established.
 
-## 5. 不训练诊断的复现
+Metrics average chunks within each split and then five split means equally;
+error bars are population SD. Confusion matrices pool 67,380 labeled prediction
+instances from 30 appearances / 27 distinct chunk IDs, retaining repeats.
+Those counts are not independent sample sizes.
 
-使用仓库的固定旧权重，实验室提供原缓存与历史预测 CSV：
+### Case 1 method figure
+
+Use [the implemented historical pipeline](figures/case1_legacy_method.svg).
+It shows the shared classifier, both rounds, dimensions, missing-cache behavior
+and annotation-assisted upstream alignment. Keep the preprocessing dependency
+visible. The figure contains no placeholder text.
+
+Use [the attention comparison figure](figures/window_attention_comparison.svg)
+only for the frozen one-pass fixed versus two-pass dynamic comparison. It does
+not replace the main system diagram or Figure 5.
+
+### Figures 5–6
+
+Use the revised [Figure 5](figures/historical_fig5_corrected.svg) and
+[Figure 6](figures/historical_fig6_corrected.svg). Their original values/counts
+are unchanged. Figure 5 uses a zero-based vertical axis and population SD across
+five split means, not confidence intervals. Figure 6 uses a shared color scale,
+reference rows, prediction columns and row-normalized percentages.
+
+Both captions must identify historical validation and its dependencies. The
+old station3 split-43 30-minute timeline includes training chunks; only seg02
+was validation. Label those intervals or show only the verified validation chunk.
+Do not describe the full 30-minute view as held-out inference.
+
+### Abstract, Discussion and Conclusion
+
+Frame the contribution as a reproducible integration of video and vibration
+into activity timelines. If the abstract gives 90.24%/91.31%, include the
+retrospective, label-assisted validation scope in the same passage. Prefer an
+abstract without those numbers as the main efficacy claim.
+
+The main configuration difference does not isolate DWA. The active fixed-window
+comparison does not demonstrate a dynamic-window advantage. Discuss this outcome
+without switching the final model or retroactively describing a new training
+experiment. Supplementary earlier comparisons and lower stricter-protocol
+scores remain available with their distinct scopes.
+
+Do not claim verified unseen-workstation generalization, isolated DWA gains,
+item-level cycle-time accuracy, throughput or production-capacity improvement.
+Aggregated activity duration is a possible middleware output. The optional
+[duration reconstruction](paper_handoff/exploratory_duration_note.md) is a
+post-hoc descriptive analysis, not independent downstream validation.
+
+Keep Case 2 and its evidence separate. Avoid statements that assign Case 2's
+protocol to both cases. This handoff has not independently audited Case 2.
+
+## 5. Ready-to-merge files
+
+- [Sections 4.1.1–4.1.5 in English TeX](paper_handoff/case1_legacy_replacement.tex)
+- [Abstract, Discussion, Conclusion, captions and replacement checklist](paper_handoff/cross_section_and_captions.md)
+- [Single attention comparison and manuscript-ready paragraph](WINDOW_ATTENTION_ABLATION.md)
+- [Supplementary historical evidence](HISTORICAL_DIAGNOSTICS.md)
+- [Source evidence and hashes](reports/section_evidence.csv)
+
+The TeX fragments assume Case 1 is subsection 4.1 and use subsubsections;
+preserve the shared main file's actual hierarchy, labels and bibliography keys.
+The shared Overleaf project is unchanged. Integration and compilation of the
+latest shared manuscript remain the collaborator's task.
+
+## 6. Reproduce the active comparison
 
 ```bash
-python scripts/evaluate_tgif_frozen_diagnostics.py \
+python scripts/evaluate_tgif_window_attention.py \
   --feature-root /path/to/extracted_features \
   --vibration-root /path/to/data_vib_ts \
   --reference-predictions /path/to/paired_frame_predictions.csv \
-  --output outputs/tgif_frozen_diagnostics
+  --output outputs/tgif_window_attention
+
+python scripts/plot_tgif_window_attention.py \
+  --output outputs/tgif_window_attention_figures
 ```
 
-依赖 NumPy、pandas、PyTorch、scikit-learn。程序先检查历史预测文件哈希，重放完整模型，再执行预先固定的三个干预；检查无缓存片段输出不变、模型张量及权重文件未变。完整模型必须与存档逐锚点一致。公开目录仅含汇总/逐块指标和校验记录，原视频、标签数组、振动及缓存不新增上传。
+Private historical arrays are needed for inference; plotting uses committed
+summaries only. The evaluation checks the reference-file hash, replays the
+original dynamic path, guards against fixed-path reselection, checks every fixed
+support, and verifies that model tensors and checkpoint files remain unchanged.
+The original dynamic output reproduces all 67,410 archived predictions exactly.
+[Publication checks](reports/window_attention_publication_validation.json) also
+record the English-text scan, link checks, numerical recount, and 20 passing
+handling-pipeline tests.
 
-本轮唯一生产入口代码小修：删除 `train_tgif_dwa.py` 中 `VideoMSTCN` 不支持的 `roi_weights=None` 参数，恢复其构造器兼容性。该模型仍是双 ROI 视频，不能把这行改动称为全帧基线实现或重新验证后的准确率。
+The only prior training-entry fix removed an unsupported `roi_weights=None`
+argument from `VideoMSTCN`. It did not change the architecture, weights or
+historical scores. The current revision adds a separate evaluation script;
+it does not modify the final DWA forward implementation or its training.
 
-## 6. 合并前的内容核对
+## 7. Final consistency check before submission
 
-1. 摘要、方法、结果、所有图注、Discussion 和 Conclusion 使用同一模型与验证名称。
-2. 每个数字均能映射到本目录 CSV；旧首页另一套数字不再充当最终模型结果。
-3. 模型能力、历史实际预处理、新运行入口三者清楚区分。
-4. 全帧、双 ROI 和最终多模态均保留；不把推理干预写成重训消融。
-5. 标签辅助对齐、共享视觉统计、同源/重叠划分和验证集选模限制出现在对应方法/结果段，而不只藏在附录。
-6. 若全文仍要求独立性能、因果增益、周期或产能验证，本包不能支持该主张。需要修改研究主张或以后补足实验，不能以文字一致性代替证据。
+1. Match model identity, dimensions, window definitions and metrics across the
+   abstract, methods, results, figures and conclusions.
+2. Keep the main table to the video baseline and final multimodal configuration;
+   present the one attention comparison separately and retain supplementary history.
+3. Label the fixed control as one-pass frozen inference, not independent training
+   or the earlier two-pass no-resizing diagnostic.
+4. Disclose alignment, normalization, split dependence and checkpoint selection
+   in the relevant methods/results passages, not only a hidden appendix.
+5. Link every numerical claim to its CSV and maintain the stated aggregation.
+6. Keep capability, historical preprocessing and new-runtime behavior distinct.
+7. Report that fixed attention is slightly higher in this comparison; remove
+   any unsupported claim that the comparison proves dynamic attention superior.
+8. Compile the merged shared manuscript and check figure numbering, citations
+   and consistency with Case 2 before submission.
 
-满足这些内容核对可以避免本次已发现的表述冲突；它不是审稿通过或实验有效性的认证。
+These changes address the identified reporting contradictions. They do not
+remove historical experimental dependencies or guarantee audit or publication
+acceptance. If independent predictive efficacy is central to the paper, this
+no-retraining record cannot provide that missing evidence.

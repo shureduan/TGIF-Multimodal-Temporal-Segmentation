@@ -117,22 +117,22 @@ def main():
         completed=sum(row['state']=='complete' for row in states.values())
         dump(output/'status.json',{'phase':phase,'completed':completed,'total':18,'folds':states,
                'updated_utc':datetime.now(timezone.utc).isoformat(),'error':error})
-        lines=['包络形态 DWA 单种子实验',f'种子：{args.seed}；阶段：{phase}；训练完成：{completed}/18 folds',
-               'Parent 30 / probe 15 epochs，固定末轮；所有训练完成后统一评估。',
-               'CPU：奇数 folds；MPS：偶数 folds，与当前 DWA/SWA 相同。',
-               '自动输出：RESULTS.md、source_data/、figures/ 和完整对比图册。']
+        lines=['Envelope-shape DWA single-seed study',f'Seed: {args.seed}; phase: {phase}; training completed: {completed}/18 folds',
+               'Parent 30 / probe 15 epochs, fixed final checkpoints; evaluate after all training completes.',
+               'CPU: odd folds; MPS: even folds, matching the current DWA/SWA assignment.',
+               'Outputs: RESULTS.md, source_data/, figures/ and the complete comparison gallery.']
         for key,row in states.items():
             if row['state']=='running':
                 log=output/'checkpoints'/METHOD/f'seed_{args.seed}/split_{int(key):02d}/parent_log.jsonl'
-                epoch='尚在初始化'
+                epoch='initializing'
                 if log.exists():
                     entries=log.read_text().splitlines()
                     if entries:
                         try:epoch=f"parent epoch {json.loads(entries[-1])['epoch']+1}/30"
                         except (ValueError,KeyError):pass
-                lines.append(f"运行中：fold {key} ({row['device']})，{epoch}")
-        if error:lines.append('错误：'+error)
-        (output/'进度.txt').write_text('\n'.join(lines)+'\n')
+                lines.append(f"Running: fold {key} ({row['device']}), {epoch}")
+        if error:lines.append('Error: '+error)
+        (output/'progress.txt').write_text('\n'.join(lines)+'\n')
     def execute(script,arguments,log):
         log.parent.mkdir(parents=True,exist_ok=True)
         with log.open('a') as stream:

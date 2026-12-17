@@ -1,0 +1,43 @@
+{
+  "planning_date": "2026-12-17",
+  "study_type": "Post-hoc frozen-checkpoint fixed-versus-dynamic attention comparison",
+  "declared_before_this_comparison": true,
+  "variants": [
+    "dynamic_two_round",
+    "fixed_single_round"
+  ],
+  "cohorts": [
+    "all_historical_validation"
+  ],
+  "primary_metric": "f1_50",
+  "reported_metrics": [
+    "accuracy",
+    "macro_f1",
+    "edit",
+    "f1_10",
+    "f1_25",
+    "f1_50"
+  ],
+  "fixed_single_round": {
+    "rounds": 1,
+    "signal_resize": false,
+    "initial_radius_steps": 15,
+    "nominal_radius_seconds": 2,
+    "actual_radius_seconds": 2.00178826418267,
+    "predicted_segment_reselection": false,
+    "learned_attention": true,
+    "missing_mask": true
+  },
+  "dynamic_two_round": {
+    "rounds": 2,
+    "signal_resize": true,
+    "predicted_segment_reselection": true,
+    "learned_attention": true,
+    "missing_mask": true
+  },
+  "weights": "Identical five archived DWA checkpoints for both inference paths; no retraining or recalibration",
+  "selection": "All five historical split seeds and all 30 validation chunk appearances; no score-dependent selection",
+  "aggregation": "Six per-chunk metric values averaged within each split, then five split means averaged equally; population SD",
+  "interpretation": "Compares complete inference paths: fixed one-pass support versus two-pass adaptive support. Changes rounds, predicted-segment reselection and signal resizing together. Not an isolated resizing control or matched independently trained ablation.",
+  "limitations": "Historical annotation-assisted alignment, shared visual normalization, dependent validation and validation checkpoint selection remain."
+}

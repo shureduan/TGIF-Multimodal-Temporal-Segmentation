@@ -171,6 +171,6 @@ and interpolated gaps. Scores from historical caches are not guaranteed for
 new preprocessing. The older handling4 model remains a separate option.
 
 For inference-only checks of the archived model, see the
-[frozen diagnostic command](tgif_case1_revision_20261217/README.md#5-不训练诊断的复现).
+[fixed-versus-dynamic comparison command](tgif_case1_revision_20261217/README.md#6-reproduce-the-active-comparison).
 No training or calibration occurs. The [reporting contract](tgif_case1_revision_20261217/README.md)
 defines the permissible historical claims and the distinct stricter audit record.

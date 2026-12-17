@@ -206,19 +206,19 @@ def main():
         'full_minus_published':{k:full[k]-old[k] for k in METRICS},
         'figures_pending':True}
     dump(root/'review_conclusions.json',review)
-    lines = ['传感器驱动 DWA：18 folds × 3 seeds 全量结果', '',
-        '新模型及四个消融版本均重新训练；固定 parent 30 / probe 15 epochs。baseline 复用前已核验输入、配置、权重和预测，指标已逐项重算核对。',
-        'TGIF、公开 README、旧图表和权重未修改；尚未上传。', '', '各模型汇总（先平均每个 subject 的三个种子，再平均 18 subjects）：']
+    lines = ['Sensor-driven DWA: complete 18-fold x 3-seed results', '',
+        'The new model and four controls were retrained with fixed parent 30 / probe 15 epochs. Reused baseline inputs, configurations, weights and predictions were verified and metrics recomputed.',
+        'This run does not change TGIF, the public README, archived figures or weights; it does not upload automatically.', '', 'Model summaries: average three seeds within each subject, then average 18 subjects:']
     for r in aggregate:
         lines.append(f"{r['method']}: Macro-F1={r['macro_f1_19']:.6f}, mAP@0.5={r['map_at_0.5']:.6f}, Avg.mAP={r['avg_map']:.6f}, Accuracy={r['accuracy']:.6f}, concat F1={r['concat_macro_f1']:.6f}")
-    lines += ['',f'新模型相对已发布固定-margin版本，两项主要指标均更高：{numeric_better}',
-        f'传感器伸缩相对 NO_SENSOR_RESIZE 的两项差值均为正且组内 Holm p<0.05：{component_supported}',
-        '以上统计是探索性证据：LOSO 训练集有重叠；sbj_0/seed47 曾在 pilot 中观察过。已额外报告排除 sbj_0 的敏感性分析。',
-        '去掉 probe / Round 0 属于已训练完整模型的输出诊断；四个窗口/attention 消融属于独立重新训练，二者分开画图。',
-        '数值更高不自动等于统计显著，也不自动触发上传。完整结果（含负向或不显著比较）均保留。', '',
-        '图表：WEAR_sensor_DWA_full_comparison.pdf 与 figures/；全部数值：source_data/；配对统计：paired_statistics.json。',
-        '状态未显示 complete 时，绘图或最终核验可能仍在进行。']
-    (root/'先看这里.txt').write_text('\n'.join(lines)+'\n')
+    lines += ['',f'New model higher than the released fixed-margin model on both primary metrics: {numeric_better}',
+        f'Both sensor-resizing differences versus NO_SENSOR_RESIZE are positive with within-family Holm p<0.05: {component_supported}',
+        'These statistics are exploratory: LOSO training sets overlap and sbj_0/seed47 was observed in the pilot. A sensitivity analysis excluding sbj_0 is also reported.',
+        'No-probe / Round-0 outputs diagnose the trained full model; the four window/attention controls are independently retrained and plotted separately.',
+        'Higher means do not imply significance or trigger upload. All results, including negative or nonsignificant comparisons, are retained.', '',
+        'Figures: WEAR_sensor_DWA_full_comparison.pdf and figures/; numerical inputs: source_data/; paired statistics: paired_statistics.json.',
+        'Until status is complete, plotting or final verification may still be running.']
+    (root/'START_HERE.txt').write_text('\n'.join(lines)+'\n')
     dump(source/'manifest.json',{'study':plan['study'],'protocols':{'new':PROTOCOL,'baselines':'fixed_epoch_loso_v2'},
         'n_subjects':18,'seeds':plan['seeds'],'metric_scope':'2 Hz feature grid; fixed 19-class frame scores; frame-derived TAL, not official detector outputs',
         'aggregation':'average seeds within subject, then equally average subjects; pooled F1 reported separately',

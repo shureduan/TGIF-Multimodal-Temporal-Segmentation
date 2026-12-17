@@ -131,15 +131,15 @@ def main():
         payload = {'phase': phase, 'updated_utc': datetime.now(timezone.utc).isoformat(), 'completed': completed,
                    'total': len(jobs), 'jobs': status, 'error': error}
         dump(output / 'status.json', payload)
-        lines = ['传感器驱动 DWA 全量实验', f'阶段: {phase}', f'训练完成: {completed}/{len(jobs)}',
-                 '18 folds × seeds 41/47/53 × 5 个重新训练版本；复用已核验的 216 个 baseline 训练结果。',
-                 '固定 parent 30 / probe 15 epochs；全部训练完成后统一评估并生成表格、比较图及统计结果。',
-                 '图表和最终结论尚未完成时，不代表已有全量提升结论。所有内容保留本地，TGIF 与公开 README 未改动。']
+        lines = ['Sensor-driven DWA full study', f'Phase: {phase}', f'Training completed: {completed}/{len(jobs)}',
+                 '18 folds x seeds 41/47/53 x five retrained variants; reuse 216 verified baseline fits.',
+                 'Fixed parent 30 / probe 15 epochs; evaluate and generate tables, comparisons and statistics after all training completes.',
+                 'Pending figures and final review do not establish a complete improvement result. Outputs remain local; this run does not modify TGIF or the public README.']
         active = [(k, r) for k,r in status.items() if r['state'] == 'running']
-        lines += ['运行中: ' + k + ' (' + r['device'] + ')' for k,r in active]
+        lines += ['Running: ' + k + ' (' + r['device'] + ')' for k,r in active]
         if error:
-            lines += ['错误: ' + error]
-        (output / '进度.txt').write_text('\n'.join(lines) + '\n')
+            lines += ['Error: ' + error]
+        (output / 'progress.txt').write_text('\n'.join(lines) + '\n')
 
     def execute(script, arguments, log):
         command = [sys.executable, '-u', str(snapshot / 'scripts' / script), *map(str, arguments)]

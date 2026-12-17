@@ -7,7 +7,7 @@
 - segment cache refresh (no_grad, from the video pre-classifier)
 
 Windows are (start_frame, end_frame) tuples on the video frame grid; the
-predicted CLASS never enters the vibration tokens (README §4.2 禁止).
+predicted CLASS never enters the vibration tokens (prohibited by README section 4.2).
 """
 import numpy as np
 

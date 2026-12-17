@@ -39,8 +39,8 @@
   "pipeline/models/dynamic_window_manager.py": {
     "source": "multimodal/dynamic_window_fusion/models/dynamic_window_manager.py",
     "source_sha256": "f375a3f8ff393d860d4af37988d8419ed1015cead6f160273c1f87e00f734688",
-    "packaged_sha256": "9006fe204cd0c6bd39dc0516b3757a230ee02666c9e238c3716650646c5bcace",
-    "adaptation": "Clarify that the historical smoothing helper implements a categorical majority vote."
+    "packaged_sha256": "5d389d90d7d9eabf02c0bbbe0f861f5a16101b0841a6d02e492ea629b43821cb",
+    "adaptation": "Clarify that the historical smoothing helper implements a categorical majority vote. Translate the remaining documentation phrase to English; executable logic unchanged."
   },
   "pipeline/models/vibration_normalizer.py": {
     "source": "multimodal/dynamic_window_fusion/models/vibration_normalizer.py",

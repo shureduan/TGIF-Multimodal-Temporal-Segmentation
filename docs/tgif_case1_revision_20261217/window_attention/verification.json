@@ -1,0 +1,52 @@
+{
+  "status": "PASSED",
+  "trained_models": 0,
+  "optimizer_steps": 0,
+  "plan_sha256": "0e484091a808ad953c00ee5467542b1271d83616ae0c5be1a6b7e520d4cf5f98",
+  "script_sha256": "3df013f0752179ea1a3f0cf8ed7865e5740a19b8735819955780c0a89f3170a9",
+  "split_manifest_sha256": "616ce85d12ae2d4aec8ebb32b132c85474ba85f3a74c8811b51ee5afabb8784d",
+  "reference_prediction_disagreements": 0,
+  "state_tensors_unchanged": true,
+  "checkpoint_and_normalization_files_unchanged": true,
+  "checkpoint_identities": [
+    {
+      "path": "tgif_dwa_reproducibility/dwa_code_and_weights/weights/video_norm.npz",
+      "sha256": "3a196f06c93a48c359e71ac7108a75428dca6b9e5916410de0837bfe04a8ea22"
+    },
+    {
+      "path": "tgif_dwa_reproducibility/dwa_code_and_weights/weights/seed_11_best.pt",
+      "sha256": "d6b108588e75ae285f1027322e039af43ff7765a47cb795b7568b3857b6c4318"
+    },
+    {
+      "path": "tgif_dwa_reproducibility/dwa_code_and_weights/weights/seed_17_best.pt",
+      "sha256": "6d8e393c0f156c9008082ecda281427650863df1d4f48aeca6f9927ef134a720"
+    },
+    {
+      "path": "tgif_dwa_reproducibility/dwa_code_and_weights/weights/seed_41_best.pt",
+      "sha256": "444313106ab39dac0e21a8286f3240403378123255cb7bd577d4ea9e7cafdf7d"
+    },
+    {
+      "path": "tgif_dwa_reproducibility/dwa_code_and_weights/weights/seed_43_best.pt",
+      "sha256": "809e43d7d671131531999291ed5d6718c316012a3962e9bb4c5e7d9c2b1280da"
+    },
+    {
+      "path": "tgif_dwa_reproducibility/dwa_code_and_weights/weights/seed_53_best.pt",
+      "sha256": "d98c74b5c23a4744911b31e7c7e5d9a394aeffd4fdd955194fdba238c5ea45b1"
+    }
+  ],
+  "checkpoints": 5,
+  "chunk_appearances": 30,
+  "valid_anchor_appearances": 67380,
+  "cohort_chunk_appearances": {
+    "all_historical_validation": 30
+  },
+  "no_cache_invariance_checks": 14,
+  "variants": [
+    "dynamic_two_round",
+    "fixed_single_round"
+  ],
+  "fixed_single_round_checks": 30,
+  "fixed_support_anchor_checks": 67410,
+  "fixed_predicted_segment_reselection_guard": "PASSED",
+  "interpretation": "Fixed one-pass versus dynamic two-pass frozen inference; not matched independently trained ablations or independent tests."
+}
