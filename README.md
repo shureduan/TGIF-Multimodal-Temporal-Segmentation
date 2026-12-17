@@ -7,7 +7,7 @@ with a shared MS-TCN**. The earlier full-frame video system is a simpler
 reference configuration. Additional historical comparators remain in the supplement.
 
 **December 17 reporting revision:** start with the
-[Manuscript revision README](docs/tgif_case1_revision_20261217/README.md),
+[Chapter 4 revision comments](docs/tgif_case1_revision_20261217/README.md),
 [minimal edits to the current Overleaf source](docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md),
 and [English collaborator message](docs/tgif_case1_revision_20261217/MESSAGE_TO_COLLABORATOR.md).
 No model was trained in this revision. Historical weights and data values are

@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 19818,
-      "sha256": "375ab859ad67f575ef373f5f6a8ded4fcb2f8542b1c893f1a62fe4faa7fb274c"
+      "bytes": 19819,
+      "sha256": "629b8e68fb9e6cf2213376386e04f1093775909536f0f2d5c2f2e888383a57a9"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/HISTORICAL_DIAGNOSTICS.md",
@@ -13,13 +13,13 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/MESSAGE_TO_COLLABORATOR.md",
-      "bytes": 1432,
-      "sha256": "679486332adfb70d980bda8649f1861fa1766008316db762a9ae15c0c945e9c3"
+      "bytes": 992,
+      "sha256": "f910bffaf23f06a49d8afc8bb447d8bc508811cde42412fc8020cb03c93af3b2"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/README.md",
-      "bytes": 6176,
-      "sha256": "8aed9899e8b91d5c6df2d94c6bcaf0227cb974b65f876961bfab8ff460583230"
+      "bytes": 9022,
+      "sha256": "a8ca8427190c18348ad566bda178f35f31e5e6902cd3051ce44097355f4be399"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/TECHNICAL_AUDIT_REFERENCE.md",
@@ -193,8 +193,8 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md",
-      "bytes": 15084,
-      "sha256": "2f92e265653610dcbe0d69d93f8054fd61d67114170c423ab6602d0d4decb1b6"
+      "bytes": 15182,
+      "sha256": "8452bfeeb6ac625b2e98df2f754710c08d0046bb7ac61f7d5f7bb86057778419"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/paper_handoff/exploratory_duration_note.md",
