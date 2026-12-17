@@ -22,8 +22,12 @@ streams gated to 512-D, six precomputed vibration descriptors, initial support
 of approximately ±2 seconds, signal-driven resizing in both rounds, and 518-D
 concatenation before the shared MS-TCN. The context arrow enters fusion before
 the classifier; the feedback carries predicted intervals into round 2. The
-feature window and attention support are different operations. The original
-unpublished image remains outside this repository.
+feature window and attention support are different operations. The blue panel shows staggered, translucent windows with overlapping shadows
+and vertical dashed center-anchor guides. The first-row 4-second spans illustrate
+the initial ±2-second candidates; the second-row 2-, 6- and 3-second spans are
+illustrative candidate durations, not measured data or controller limits.
+[Editing prompt and interpretation](WINDOW_PANEL_EDIT.md) are recorded separately.
+The original unpublished image remains outside this repository.
 
 The [GT/video/multimodal timeline](../../timeline/) is provided separately.
 

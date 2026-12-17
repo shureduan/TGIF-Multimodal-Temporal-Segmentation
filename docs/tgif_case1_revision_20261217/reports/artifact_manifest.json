@@ -88,8 +88,13 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/README.md",
-      "bytes": 2618,
-      "sha256": "a8cbe1e6746fa46cadc1b3728978c183d46bda7630eec3207daa66a9c1b0bcd3"
+      "bytes": 3014,
+      "sha256": "f20d43005e2998e646651ffcd73b8fc31ad3652e3b4de3ec991d08414442a198"
+    },
+    {
+      "path": "docs/tgif_case1_revision_20261217/figures/manuscript/WINDOW_PANEL_EDIT.md",
+      "bytes": 837,
+      "sha256": "8b3099b9f052d82f8638801cf6b71c29307b022d59afc81a3d33e110e668ebff"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/case1_method.dot",
@@ -113,8 +118,8 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/case1_method_original_style.png",
-      "bytes": 1595957,
-      "sha256": "590ccf9ab5e77a3d0deda0daa6f9cc575d3c415099a053037eb9add4dbcbcb25"
+      "bytes": 1611633,
+      "sha256": "5bff79dc0f47956140a8289468253c423e120d12eb4fc7e18edcbfc7b87e3fcc"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/fig5_case1_evaluation.pdf",
@@ -188,8 +193,8 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md",
-      "bytes": 14627,
-      "sha256": "61d648530647b412011c4be4b874f9e2a50dcb87c0336b7b9b80334f16c73cd6"
+      "bytes": 14999,
+      "sha256": "dc61446f83245f92c3ddef2224c7bd880b7448ce0e88cbd94387858f8e9cfb69"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/paper_handoff/exploratory_duration_note.md",
@@ -218,8 +223,8 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/reports/diagram_timeline_validation.json",
-      "bytes": 1458,
-      "sha256": "973cd724e4291176a6bedb16d04c07eeb04b26dab88730e7cafaba00fd37f042"
+      "bytes": 2215,
+      "sha256": "04ab3971c9377ee59ec1f4779a4a4d2619bd675507214d3b4dbb0f0184ee412e"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/reports/dwa_checkpoint_identity.csv",

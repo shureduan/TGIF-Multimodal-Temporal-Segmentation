@@ -20,6 +20,11 @@ horizontal layout, while correcting the feature dimensions and two-round flow.
 The earlier [compact vector alternative](../figures/manuscript/case1_method.svg)
 remains available, but is not the preferred replacement for this revision.
 The window bars are schematic illustrations, not measured segment durations.
+Overlapping shaded windows and dashed center-anchor guides connect the two rows.
+The first-row 4-second candidates correspond to the initial ±2-second support;
+the second-row 2-, 6- and 3-second examples illustrate candidate-size changes.
+Signal-driven resizing still applies in both rounds. Do not report the example
+durations as learned parameters or measured results.
 
 Suggested caption:
 

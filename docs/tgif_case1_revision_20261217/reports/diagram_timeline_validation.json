@@ -1,7 +1,7 @@
 {
   "status": "PASSED",
   "original_diagram_sha256": "fbd064b0409ef3412afb5973d07f634112cd6607d73b95b87e9714a8995f5d53",
-  "edited_diagram_sha256": "590ccf9ab5e77a3d0deda0daa6f9cc575d3c415099a053037eb9add4dbcbcb25",
+  "edited_diagram_sha256": "5bff79dc0f47956140a8289468253c423e120d12eb4fc7e18edcbfc7b87e3fcc",
   "diagram_method": "imagegen edit preserving original panel artwork; final output visually reviewed",
   "diagram_numeric_checks": {
     "visual_streams": [
@@ -31,10 +31,32 @@
   "timeline_prediction_changes": 0,
   "timeline_png_visually_reviewed": true,
   "source_and_export_hashes_checked": true,
-  "local_links_checked": 113,
-  "english_text_files_checked": 261,
+  "local_links_checked": 115,
+  "english_text_files_checked": 263,
   "office_archives_checked": 1,
   "model_or_training_files_changed": false,
   "overleaf_edited": false,
-  "original_manuscript_or_diagram_uploaded": false
+  "original_manuscript_or_diagram_uploaded": false,
+  "previous_diagram_sha256": "590ccf9ab5e77a3d0deda0daa6f9cc575d3c415099a053037eb9add4dbcbcb25",
+  "window_artwork_update": {
+    "status": "VISUALLY_REVIEWED",
+    "mode": "built-in imagegen edit",
+    "staggered_overlapping_shaded_windows": true,
+    "vertical_dashed_center_anchor_guides": true,
+    "first_round_illustrative_candidate_seconds": [
+      4,
+      4,
+      4
+    ],
+    "second_round_illustrative_candidate_seconds": [
+      2,
+      6,
+      3
+    ],
+    "illustrative_duration_note_visible": true,
+    "durations_are_experimental_measurements": false,
+    "technical_labels_outside_window_panel_checked": true,
+    "prompt_record": "figures/manuscript/WINDOW_PANEL_EDIT.md"
+  },
+  "unchanged_timeline_and_numeric_artifacts_checked": 12
 }
