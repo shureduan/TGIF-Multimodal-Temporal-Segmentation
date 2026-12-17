@@ -16,7 +16,8 @@ editorial update. See the [review record](reports/manuscript_review.json).
 
 - [Minimal paragraph edits and captions](paper_handoff/cross_section_and_captions.md): specific corrections matched to the current source, with short English replacement passages.
 - [Ready-to-send English message](MESSAGE_TO_COLLABORATOR.md): explains the proposed revision without an algorithm inventory.
-- [Paper figures](figures/manuscript/): a simplified method diagram, the existing two-metric Figure 5 format, and a single multimodal confusion matrix for Figure 6.
+- [Prediction timeline](timeline/): GT, pure-video baseline and final multimodal predictions on one identical historical validation chunk.
+- [Paper figures](figures/manuscript/): the corrected original-style method diagram, the existing two-metric Figure 5 format, and a single multimodal confusion matrix for Figure 6.
 
 The [detailed technical audit](TECHNICAL_AUDIT_REFERENCE.md) and
 [long technical LaTeX reference](paper_handoff/case1_legacy_replacement.tex)

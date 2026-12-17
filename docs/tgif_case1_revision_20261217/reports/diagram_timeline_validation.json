@@ -1,0 +1,40 @@
+{
+  "status": "PASSED",
+  "original_diagram_sha256": "fbd064b0409ef3412afb5973d07f634112cd6607d73b95b87e9714a8995f5d53",
+  "edited_diagram_sha256": "590ccf9ab5e77a3d0deda0daa6f9cc575d3c415099a053037eb9add4dbcbcb25",
+  "diagram_method": "imagegen edit preserving original panel artwork; final output visually reviewed",
+  "diagram_numeric_checks": {
+    "visual_streams": [
+      768,
+      768
+    ],
+    "gated_visual_dimension": 512,
+    "precomputed_vibration_features": 6,
+    "attention_context_dimension": 6,
+    "classifier_input_dimension": 518,
+    "rounds": 2,
+    "initial_half_window_seconds_approx": 2,
+    "log_energy_band_hz": [
+      20,
+      40
+    ],
+    "band_energy_ratio_count": 3
+  },
+  "diagram_flow_checks": [
+    "Signal-driven resizing in both rounds",
+    "Second-round support from predicted intervals",
+    "Precomputed features feed window statistics; no feature reconstruction from predicted segments",
+    "Context enters concatenation before shared MS-TCN",
+    "No unsupported 2\u201330 second range or epoch-duration labels"
+  ],
+  "timeline_rows_compared_with_source": 2247,
+  "timeline_prediction_changes": 0,
+  "timeline_png_visually_reviewed": true,
+  "source_and_export_hashes_checked": true,
+  "local_links_checked": 113,
+  "english_text_files_checked": 261,
+  "office_archives_checked": 1,
+  "model_or_training_files_changed": false,
+  "overleaf_edited": false,
+  "original_manuscript_or_diagram_uploaded": false
+}

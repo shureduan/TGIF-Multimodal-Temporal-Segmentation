@@ -1,0 +1,34 @@
+{
+  "source": "Archived paired_frame_predictions.csv; checksum matches legacy_splits.json",
+  "source_sha256": "b4ac3fd10efcbd4e4bd3bd95657f20d8f7bd2fa8dec56d47d5d3939f8cc05fb8",
+  "export_sha256": "cc0ae0ad984bc0cec20a102fd09025e2e7858e405896b35d0986af01a6e3bf04",
+  "split_seed": 43,
+  "model_initialization_seed": 0,
+  "segment_id": "station3_seg02",
+  "anchors": 2247,
+  "valid_anchors": 2247,
+  "selection_rule": "Use the sole validation chunk from the already documented station3 split-43 qualitative timeline; do not select a chunk by model advantage.",
+  "source_feature_anchor_interval": [
+    4494,
+    6741
+  ],
+  "time_axis": "Elapsed seconds from the archived paired-prediction CSV; final cell extends by the median anchor interval.",
+  "cached_timestamp_start_seconds": 599.7991943359375,
+  "cached_timestamp_last_seconds": 899.5653076171875,
+  "class_mapping": {
+    "0": "Idle (Idling)",
+    "1": "Sewing (Stitching)",
+    "2": "Handling",
+    "-100": "Unknown annotation"
+  },
+  "prediction_columns": {
+    "full_frame_prediction_id": "Saved simpler global/full-frame video baseline",
+    "multimodal_prediction_id": "Saved previous_dwa_prediction_id: final two-round video + vibration model"
+  },
+  "sensor_cache_available": true,
+  "ground_truth_matches_cached_labels": true,
+  "prediction_changes": 0,
+  "smoothing_applied": false,
+  "models_retrained": false,
+  "scope": "Historical segment-level validation; related training chunks, annotation-assisted alignment and validation checkpoint selection remain. This chunk is not an independent deployment test."
+}

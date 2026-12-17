@@ -13,12 +13,13 @@ the intended cycle-time breakdown:
 
 > Here, the pipeline estimates the time spent in these activity states over the observed intervals; individual-item cycle boundaries and downstream production capacity were not independently evaluated.
 
-The current diagram still contains “To be updated,” three vibration features,
-and residual fusion. Replace it with the
-[compact corrected diagram](../figures/manuscript/case1_method.svg), also supplied
-as [PDF](../figures/manuscript/case1_method.pdf) and
-[PNG](../figures/manuscript/case1_method.png). It keeps the sensor-to-information
-flow and shows the two passes without attention equations or training details.
+The downloaded diagram still contains “To be updated,” three vibration features,
+and residual fusion. Use the [corrected original-style diagram](../figures/manuscript/case1_method_original_style.png).
+It preserves the pastel panels, temporal-window illustration, token groups and
+horizontal layout, while correcting the feature dimensions and two-round flow.
+The earlier [compact vector alternative](../figures/manuscript/case1_method.svg)
+remains available, but is not the preferred replacement for this revision.
+The window bars are schematic illustrations, not measured segment durations.
 
 Suggested caption:
 
@@ -135,6 +136,14 @@ available as [PDF](../figures/manuscript/fig6_confusion_matrix.pdf) and
 Suggested caption:
 
 > Confusion matrix of the final multimodal model, pooled over five repeated validation splits: 30 chunk appearances, 27 distinct chunk identifiers and 67,380 labeled prediction instances. Repeated selections are retained. Rows show reference classes and columns predicted classes; percentages are normalized within each row. Stitching and idling correspond to the code labels Sewing and Idle.
+
+## Optional prediction timeline
+
+The [three-row timeline](../timeline/) compares GT, the full-frame video baseline
+and the final multimodal model on the same `station3_seg02` validation chunk in
+split 43. It is now displayed on GitHub; adding it to the paper is optional.
+Keep the example-specific scores and caption supplied with the figure. Do not
+present the older full 30-minute station3 trajectory as entirely held out.
 
 ## Fixed versus dynamic window comparison: supplement
 

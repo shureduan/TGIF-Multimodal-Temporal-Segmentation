@@ -1,0 +1,15 @@
+{
+  "status": "PASSED",
+  "split_seed": 43,
+  "segment_id": "station3_seg02",
+  "anchors": 2247,
+  "valid_anchors": 2247,
+  "elapsed_extent_seconds": 299.900349,
+  "baseline_accuracy_percent": 88.25100133511349,
+  "multimodal_accuracy_percent": 87.98397863818424,
+  "export_sha256": "cc0ae0ad984bc0cec20a102fd09025e2e7858e405896b35d0986af01a6e3bf04",
+  "chunk_metrics_match_published_record": true,
+  "sequence_smoothing": false,
+  "prediction_changes": 0,
+  "training_performed": false
+}

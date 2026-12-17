@@ -18,7 +18,7 @@ keeps detailed technical material in the supplement.
 ## Final TGIF Case 1 model
 
 <p align="center">
-  <img src="docs/tgif_case1_revision_20261217/figures/case1_legacy_method.svg" width="90%" alt="Historical TGIF pipeline with label-assisted upstream alignment and two rounds sharing one MS-TCN">
+  <img src="docs/tgif_case1_revision_20261217/figures/manuscript/case1_method_original_style.png" width="100%" alt="Corrected original-style Case 1 diagram: two dynamic attention rounds, six vibration features, and 518-dimensional concatenation before a shared MS-TCN">
 </p>
 
 A gated projection maps the global and fixed operator-ROI embeddings from
@@ -87,6 +87,23 @@ are available. The former homepage's 91.9%/92.5% image annotations are
 final model's results. Separate stricter workstation-held-out audits are retained
 in the [protocol ledger](docs/tgif_case1_revision_20261217/reports/separate_protocol_audits.csv);
 their lower video scores cannot be paired with historical 91.31% as fusion gains.
+
+## GT, video-baseline and multimodal timelines
+
+<p align="center">
+  <img src="docs/tgif_case1_revision_20261217/timeline/gt_video_multimodal_timeline.png" width="100%" alt="GT, full-frame video baseline and final multimodal predictions aligned on the same five-minute station3 validation chunk, split 43">
+</p>
+
+The three rows use the same 2,247 anchors from `station3_seg02`, split 43, with
+no smoothing or relabeling. This is the validation chunk from the previously
+shown station3 timeline; training portions of that longer display are excluded.
+Accuracy is **88.25% for video and 87.98% for multimodal on this example**.
+These example scores are distinct from the overall means above and do not show
+a multimodal advantage on every chunk. Historical preprocessing, checkpoint
+selection and source-dependence limitations still apply.
+
+[Download the figure and its exact plotted data](docs/tgif_case1_revision_20261217/timeline/)
+(PDF, SVG and PNG; source checksum and reproduction script included).
 
 ## TGIF fixed-versus-dynamic attention comparison
 
