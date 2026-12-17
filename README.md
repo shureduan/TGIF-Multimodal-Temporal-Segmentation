@@ -65,12 +65,13 @@ component improvement is established. Earlier comparator results remain in the
 [supplementary historical record](docs/tgif_case1_revision_20261217/HISTORICAL_DIAGNOSTICS.md).
 
 <p align="center">
-  <img src="docs/tgif_case1_revision_20261217/figures/historical_fig5_corrected.svg" width="100%" alt="Historical full-frame and multimodal metrics, five split means and population SD; not an isolated ablation">
+  <img src="docs/tgif_case1_revision_20261217/figures/manuscript/fig5_case1_evaluation.svg" width="100%" alt="Figure 5: Accuracy and Edit for full-frame video and multimodal configurations; vertical axes 80–100, with five-split means and population SD">
 </p>
 
 *Bars average six chunks within each split, then five splits equally; error bars
-are population SD across those splits, not confidence intervals. All original
-values are retained. Supplementary comparator results are preserved separately.*
+are population SD across those splits, not confidence intervals. Both vertical
+axes are truncated to 80–100. All original values are retained. Supplementary
+comparator results are preserved separately.*
 
 <p align="center">
   <img src="docs/tgif_case1_revision_20261217/figures/historical_fig6_corrected.svg" width="100%" alt="Pooled historical confusion counts with repeated validation appearances and shared color scale">

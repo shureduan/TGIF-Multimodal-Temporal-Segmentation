@@ -14,7 +14,10 @@ from matplotlib.patches import Patch
 
 def save_figure(fig, stem):
     for extension in ('svg', 'pdf', 'png'):
-        fig.savefig(stem.with_suffix('.' + extension), dpi=220, bbox_inches='tight')
+        path = stem.with_suffix('.' + extension)
+        fig.savefig(path, dpi=220, bbox_inches='tight')
+        if extension == 'svg':
+            path.write_text('\n'.join(line.rstrip() for line in path.read_text().splitlines()) + '\n')
     plt.close(fig)
 
 
@@ -39,18 +42,20 @@ def main():
         sd = [float(r['population_sd']) for r in records]
         ax.bar([0, 1], means, yerr=sd, color=colors, edgecolor='#333333', linewidth=.7, capsize=4, width=.6)
         for i, (value, uncertainty) in enumerate(zip(means, sd)):
-            ax.text(i, value + uncertainty + 1.6, f'{value:.2f}', ha='center', fontsize=11)
+            ax.text(i, value + uncertainty + .4, f'{value:.2f}', ha='center', fontsize=11)
         ax.set_xticks([])
         ax.set_xlabel(title)
-        ax.set_ylim(0, 105)
-        ax.set_yticks([0, 20, 40, 60, 80, 100])
+        ax.set_ylim(80, 100)
+        ax.set_yticks([80, 85, 90, 95, 100])
         ax.set_axisbelow(True)
         ax.grid(axis='y', alpha=.2)
         ax.spines[['top', 'right']].set_visible(False)
     fig.legend([Patch(facecolor=c, edgecolor='#333333') for c in colors],
                ['Full-frame video baseline', 'Final video + vibration'],
                loc='upper center', ncol=2, frameon=False, bbox_to_anchor=(.5, 1.02))
-    fig.tight_layout(rect=(0, 0, 1, .92), w_pad=3)
+    fig.text(.5, .015, 'Y-axes truncated to 80–100; error bars show population SD.',
+             ha='center', fontsize=9, color='#4b5563')
+    fig.tight_layout(rect=(0, .07, 1, .92), w_pad=3)
     save_figure(fig, args.output / 'fig5_case1_evaluation')
 
     with (audit / 'reports/confusion_previous_dwa.csv').open() as f:
@@ -89,6 +94,9 @@ def main():
     verification = {
         'figure5_source': 'reports/main_comparison.csv',
         'figure5_plotted_records': plotted,
+        'figure5_y_limits': [80, 100],
+        'figure5_y_ticks': [80, 85, 90, 95, 100],
+        'figure5_axis_truncation_disclosed': True,
         'figure6_source': 'reports/confusion_previous_dwa.csv',
         'figure6_code_class_order': order,
         'figure6_counts': counts.tolist(),

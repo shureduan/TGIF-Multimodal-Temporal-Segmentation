@@ -111,14 +111,14 @@ Replace the first results paragraph with:
 
 Use the existing LaTeX figure reference in place of the literal “Figure 5.”
 The [updated two-panel figure](../figures/manuscript/fig5_case1_evaluation.svg)
-retains the saved data and metric selection; it corrects the Edit label, uses a
-zero-based scale, and adds split variability. It is also available as
+retains the saved data and metric selection; it corrects the Edit label, uses an
+80–100 vertical range in both panels, and shows split variability. It is also available as
 [PDF](../figures/manuscript/fig5_case1_evaluation.pdf) and
 [PNG](../figures/manuscript/fig5_case1_evaluation.png).
 
 Suggested caption:
 
-> Accuracy and Edit score for the full-frame video baseline and final video–vibration pipeline under historical repeated segment-level validation. Bars show means across five splits after averaging six chunks within each split; error bars show population standard deviations. The preprocessing and validation limitations described in Sections 4.1.3–4.1.4 apply.
+> Accuracy and Edit score for the full-frame video baseline and final video–vibration pipeline under historical repeated segment-level validation. Bars show means across five splits after averaging six chunks within each split; error bars show population standard deviations. Both vertical axes are truncated to 80–100 for visibility. The preprocessing and validation limitations described in Sections 4.1.3–4.1.4 apply.
 
 The existing 0.2-point Edit claim comes from subtracting rounded values. Use the
 unrounded difference, 0.12 score units. Edit is not an error distance or a

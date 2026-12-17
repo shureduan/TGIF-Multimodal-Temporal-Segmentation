@@ -3,8 +3,8 @@
   "files": [
     {
       "path": "README.md",
-      "bytes": 19728,
-      "sha256": "92921aa06139b0231513318900111207599ddfe8140524686e991951cdcb03ba"
+      "bytes": 19818,
+      "sha256": "375ab859ad67f575ef373f5f6a8ded4fcb2f8542b1c893f1a62fe4faa7fb274c"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/HISTORICAL_DIAGNOSTICS.md",
@@ -88,8 +88,8 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/README.md",
-      "bytes": 3014,
-      "sha256": "f20d43005e2998e646651ffcd73b8fc31ad3652e3b4de3ec991d08414442a198"
+      "bytes": 3053,
+      "sha256": "7db08370667b62321f9a651d785b94030cf4db2fcd755d538ba5eb1a3e6afc5a"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/WINDOW_PANEL_EDIT.md",
@@ -123,18 +123,18 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/fig5_case1_evaluation.pdf",
-      "bytes": 15127,
-      "sha256": "0e9f48dbe15028d09421751b8abf690d3f63b84d6b4340e87dd224b0b9e818ff"
+      "bytes": 16895,
+      "sha256": "5afad10d94f0a00baf51190022b44b1e257b44764871d84c56e08bc39d82016b"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/fig5_case1_evaluation.png",
-      "bytes": 46345,
-      "sha256": "8da56372031c3bae43827495c5052d2d7dda9e4c14751f837588581adf2c9121"
+      "bytes": 60569,
+      "sha256": "16ea55f2d402c6577660dd8659684aea9cc3cde49cdf5ce1bff4d528c6098314"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/fig5_case1_evaluation.svg",
-      "bytes": 15048,
-      "sha256": "d78a00ddd5b28e32a782735a1c1fc606e51b26df1a44bedd1d1fb7178db31c5d"
+      "bytes": 13897,
+      "sha256": "e950dbb48693276d63efbe7e54e9b715b2bd0909ee9a5ad70ad1ae20fdee4c57"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/fig6_confusion_matrix.pdf",
@@ -153,8 +153,8 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/manuscript/figure_verification.json",
-      "bytes": 1296,
-      "sha256": "4624aeda5ef384adf9937fed5a3739853bf8c3cf270fa87557885c043cba6967"
+      "bytes": 1454,
+      "sha256": "5ca5bf78a2ea5feaaa82b974dc5ee8bee3d1b54eb9b2960bba194b8d4092b6ab"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/figures/window_attention_comparison.png",
@@ -193,8 +193,8 @@
     },
     {
       "path": "docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md",
-      "bytes": 14999,
-      "sha256": "dc61446f83245f92c3ddef2224c7bd880b7448ce0e88cbd94387858f8e9cfb69"
+      "bytes": 15084,
+      "sha256": "2f92e265653610dcbe0d69d93f8054fd61d67114170c423ab6602d0d4decb1b6"
     },
     {
       "path": "docs/tgif_case1_revision_20261217/paper_handoff/exploratory_duration_note.md",
@@ -393,8 +393,8 @@
     },
     {
       "path": "scripts/plot_tgif_manuscript_figures.py",
-      "bytes": 4729,
-      "sha256": "b2c201e4672b1a23ccc7b6ed81fb2bdc9788e2a2ec04496fcb2fb258152122ed"
+      "bytes": 5164,
+      "sha256": "66e11d4d9aa4d98d43bb13aa4358b2c64e7ec6642b8b73c2dcfbf06779ed8060"
     },
     {
       "path": "scripts/plot_tgif_prediction_timeline.py",

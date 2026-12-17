@@ -30,6 +30,18 @@
       "source": "recounted saved predictions"
     }
   ],
+  "figure5_y_limits": [
+    80,
+    100
+  ],
+  "figure5_y_ticks": [
+    80,
+    85,
+    90,
+    95,
+    100
+  ],
+  "figure5_axis_truncation_disclosed": true,
   "figure6_source": "reports/confusion_previous_dwa.csv",
   "figure6_code_class_order": [
     "sewing",
