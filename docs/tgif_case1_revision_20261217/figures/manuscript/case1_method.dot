@@ -1,0 +1,20 @@
+digraph Case1 {
+  graph [rankdir=LR, bgcolor="white", pad="0.16", nodesep="0.35", ranksep="0.45", dpi=180,
+         fontname="Helvetica", fontsize=11, labelloc=b,
+         label="Offline activity analysis • No vibration cache: zero sensor context, with visual classification retained"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=12,
+        color="#566574", penwidth=1.1, margin="0.15,0.12"];
+  edge [color="#526273", arrowsize=0.65, fontname="Helvetica", fontsize=10];
+  video [label="Video features\nFull frame + fixed operator ROI\nGated visual representation", fillcolor="#e4eef7"];
+  vibration [label="Vibration features\nHistorical annotation-assisted alignment\nSix precomputed descriptors", fillcolor="#fff0d9"];
+  first [label="First pass\nLocal vibration attention + MS-TCN\nInitial candidate: approximately ±2 s\nSignal-adjusted support", fillcolor="#e4f1ed"];
+  second [label="Second pass\nLocal vibration attention + same MS-TCN\nCandidate: predicted activity interval\nSignal-adjusted support", fillcolor="#e4f1ed"];
+  output [label="Shop-floor information\nStitching / handling / idling timeline\nObserved activity durations", fillcolor="#eee8f5"];
+  { rank=same; video; vibration; }
+  video -> first;
+  vibration -> first;
+  video -> second [constraint=false];
+  vibration -> second [constraint=false];
+  first -> second [label="Predicted\nactivity intervals", penwidth=1.5];
+  second -> output [penwidth=1.5];
+}

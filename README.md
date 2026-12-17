@@ -7,11 +7,13 @@ with a shared MS-TCN**. The earlier full-frame video system is a simpler
 reference configuration. Additional historical comparators remain in the supplement.
 
 **December 17 reporting revision:** start with the
-[Complete manuscript revision README](docs/tgif_case1_revision_20261217/README.md),
-[English manuscript replacements](docs/tgif_case1_revision_20261217/paper_handoff/case1_legacy_replacement.tex),
-and [captions and cross-section wording](docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md).
+[Manuscript revision README](docs/tgif_case1_revision_20261217/README.md),
+[minimal edits to the current Overleaf source](docs/tgif_case1_revision_20261217/paper_handoff/cross_section_and_captions.md),
+and [English collaborator message](docs/tgif_case1_revision_20261217/MESSAGE_TO_COLLABORATOR.md).
 No model was trained in this revision. Historical weights and data values are
-preserved. Overleaf has not been edited or compiled against its latest shared main.
+preserved. The current Overleaf source was read on December 17; it has not been
+edited or compiled. The guidance preserves the paper's framework focus and
+keeps detailed technical material in the supplement.
 
 ## Final TGIF Case 1 model
 

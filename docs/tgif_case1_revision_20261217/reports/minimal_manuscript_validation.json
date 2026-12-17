@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "source_sha256_unchanged": true,
+  "local_links_checked": 93,
+  "english_text_files_checked": 254,
+  "office_archives_checked": 1,
+  "numeric_summary_rows_recomputed": 12,
+  "figure5_records_checked": 4,
+  "figure6_prediction_instances": 67380,
+  "figure6_corrected_handling_diagonal": 23322,
+  "all_three_png_figures_visually_reviewed": true,
+  "model_and_training_files_changed": false,
+  "overleaf_edited": false,
+  "unpublished_manuscript_in_public_package": false
+}

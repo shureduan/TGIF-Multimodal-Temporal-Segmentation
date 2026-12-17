@@ -1,0 +1,60 @@
+{
+  "figure5_source": "reports/main_comparison.csv",
+  "figure5_plotted_records": [
+    {
+      "method": "full_frame",
+      "metric": "acc",
+      "mean": "90.237443840823",
+      "population_sd": "2.1556127009947694",
+      "source": "recounted saved predictions"
+    },
+    {
+      "method": "previous_dwa",
+      "metric": "acc",
+      "mean": "91.31317273831152",
+      "population_sd": "1.4786605894346396",
+      "source": "recounted saved predictions"
+    },
+    {
+      "method": "full_frame",
+      "metric": "edit",
+      "mean": "90.13324825495094",
+      "population_sd": "2.770625341757929",
+      "source": "recounted saved predictions"
+    },
+    {
+      "method": "previous_dwa",
+      "metric": "edit",
+      "mean": "90.25357947108013",
+      "population_sd": "4.215641902467877",
+      "source": "recounted saved predictions"
+    }
+  ],
+  "figure6_source": "reports/confusion_previous_dwa.csv",
+  "figure6_code_class_order": [
+    "sewing",
+    "handling",
+    "idle"
+  ],
+  "figure6_counts": [
+    [
+      25272,
+      2189,
+      79
+    ],
+    [
+      1933,
+      23322,
+      456
+    ],
+    [
+      462,
+      732,
+      12935
+    ]
+  ],
+  "figure6_total": 67380,
+  "figure6_handling_diagonal": 23322,
+  "saved_predictions_modified": false,
+  "overleaf_modified": false
+}

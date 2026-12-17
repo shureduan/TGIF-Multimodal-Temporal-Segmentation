@@ -1,0 +1,16 @@
+{
+  "project": "https://www.overleaf.com/project/6ab71a7e08c7ec04b190f995",
+  "retrieved_at": "2026-12-17T17:52:23.024070+00:00",
+  "retrieval": "Authenticated Chrome UI: File > Download > Download as source (.zip)",
+  "zip_sha256": "81ef1a055f5144aebf9689af5d2ae4029c73ffec9928794c4320c2b02b6036bc",
+  "manuscript_sha256": "1a4c497b7bc192a0f36ee0677ca47a932bdea4b6e8049d4ced4b00da37b67fee",
+  "zip_integrity": "PASSED",
+  "overleaf_modified": false,
+  "shared_main_compiled": false,
+  "scope": "Read-only review of the current Case 1 and its framework context; minimal English editorial guidance only.",
+  "source_file": "cas-dc-template.tex",
+  "unpublished_source_in_repository": false,
+  "source_figure6_handling_diagonal_text": 23372,
+  "saved_prediction_handling_diagonal": 23322,
+  "models_retrained": false
+}

@@ -1,95 +1,187 @@
-# Cross-section wording, captions and editorial replacements
+# Minimal edits to the current manuscript
 
-These English passages accompany the [complete revision guide](../README.md).
-They are proposed replacements, not line-by-line edits to the latest shared
-Overleaf manuscript, which has not been accessed or compiled. Preserve the
-collaborator's labels, Case 2 text and reference keys when merging.
+Reviewed source: `cas-dc-template.tex`, downloaded from the shared Overleaf
+project on December 17, 2026. Line numbers below refer to that snapshot and may
+move during editing. Preserve existing section headings, figure labels and the
+Case 2 discussion. These are suggested edits, not changes already applied to
+Overleaf. The paper remains a framework paper.
 
-## Abstract
+## Case 1 opening and method figure (lines 449–451)
 
-Preferred wording without a central numerical efficacy claim:
+Keep the explanation of stitching, handling and idling. Add one sentence after
+the intended cycle-time breakdown:
 
-> Case 1 illustrates the integration of cached visual features and vibration descriptors into workstation activity timelines using two-round dynamic-window attention and a shared temporal classifier. Its archived results are reported as retrospective, label-assisted segment-level validation, rather than an independent assessment of deployment accuracy or the isolated contribution of dynamic-window attention.
+> Here, the pipeline estimates the time spent in these activity states over the observed intervals; individual-item cycle boundaries and downstream production capacity were not independently evaluated.
 
-If numerical results are included, retain their scope in the same passage:
+The current diagram still contains “To be updated,” three vibration features,
+and residual fusion. Replace it with the
+[compact corrected diagram](../figures/manuscript/case1_method.svg), also supplied
+as [PDF](../figures/manuscript/case1_method.pdf) and
+[PNG](../figures/manuscript/case1_method.png). It keeps the sensor-to-information
+flow and shows the two passes without attention equations or training details.
 
-> In the retrospective Case 1 illustration, the archived full-frame and multimodal configurations obtained mean segment-level validation accuracies of 90.24% and 91.31%, respectively. Historical processing used activity-label-assisted synchronization and dependent validation splits, so these values are descriptive and do not establish an independent fusion benefit.
+Suggested caption:
 
-## Highlights
+> Case 1 middleware pipeline for extracting workstation activity information from video and vibration. Two attention/classification passes share the same temporal classifier; the second pass uses predicted activity intervals to revise the candidate vibration support. Historical preprocessing used annotation-assisted alignment, as described in Section 4.1.3.
 
-- A documented pipeline converts cached workstation observations into activity timelines.
-- Two-round dynamic-window attention reuses one temporal classifier across both rounds.
-- A frozen-weight comparison distinguishes single-pass fixed attention from two-pass dynamic attention.
+## 4.1.1 Data collection (lines 453–473)
 
-Do not claim demonstrated dynamic-window superiority, unseen-workstation accuracy
-above 90%, or verified capacity improvements. Case 2 requires its own evidence.
+Keep the four-workstation and sensor-installation description. At the end add:
 
-## Discussion
+> The retained analysis data comprise 11 video/crop identifiers associated with the four workstations, partitioned into 66 approximately five-minute chunks. These chunks are analysis units rather than independent recordings; their workstation and source relationships are documented in the supplementary data ledger.
 
-> The TGIF results demonstrate that the archived implementation and its saved outputs can be reproduced, but their evidential scope is limited. Temporal alignment used activity annotations before the segment-level split; the fixed visual normalization was not documented as split-exclusive; and validation chunks had same-source training counterparts, including known overlapping crops. Checkpoints were also selected and summarized on the same validation data. These conditions prevent interpretation of the reported percentages as independent deployment accuracies.
->
-> The main table compares a simpler full-frame video pipeline with the final video–vibration system. Their ROI inputs, gating, vibration features, fusion and temporal initialization differ. The 1.08-percentage-point Accuracy difference therefore cannot be attributed specifically to DWA. Earlier comparator configurations and diagnostics remain in the supplementary historical record; they do not establish a consistent isolated component advantage.
->
-> The single active attention comparison used the same archived weights for a one-pass fixed-window path and the original two-pass dynamic path. The fixed path did not resize its support from sensor statistics and did not reselect a second window from predicted activity segments. Fixed inference obtained slightly higher mean Accuracy, Edit and F1@0.50. Consequently, this comparison did not demonstrate a dynamic-window advantage. It compares complete inference paths rather than independently trained architectures and inherits the historical validation dependencies.
->
-> Separate retrospective workstation-held-out video audits use different exclusions and evaluation rules and are retained in the supplementary record. Their lower results cannot be paired with the historical 91.31% multimodal score or used to compute a fusion gain. They provide additional reason to avoid interpreting the historical near-90% values as evidence of unseen-workstation generalization.
->
-> Activity durations derived from these predictions are possible middleware outputs, not evidence that individual-item cycle time or production capacity has been validated. Original acquisition-session metadata, independently supported synchronization and appropriately separated evaluation data remain necessary for those claims. The present case supports an implementation illustration with explicit limitations; it does not establish universal superiority of the multimodal configuration.
+Use the existing [recording](../reports/recording_ledger.csv) and
+[chunk](../reports/chunk_ledger.csv) ledgers for that supplement. Do not infer
+11 independent acquisition sessions from 11 file identifiers.
 
-The supplementary historical record retains the earlier dual-ROI video result,
-two-pass no-resizing diagnostic and stricter video audits. Do not delete those
-records or claim that all stricter evaluations reached the historical scores.
+## 4.1.2 Visual feature extraction (lines 475–482)
 
-## Conclusion
+Delete the opening sentence claiming six recordings and 36 segments; the data
+count is now stated in 4.1.1. Preserve the manual-annotation paragraph and the
+centered 16-frame sampling description, using “approximately one second before
+and after the anchor” for the temporal extent.
 
-> Case 1 provides a reproducible retrospective illustration of how visual and vibration representations can be combined to generate workstation activity timelines. The saved system comparison is descriptive because of label-assisted preprocessing, dependent validation splits and differences between the model configurations. A frozen-weight fixed-versus-dynamic attention comparison did not demonstrate a dynamic-window performance advantage. Independent generalization, isolated DWA gains and downstream production-capacity benefits are not established by this case.
+The fixed ROI and 1536-to-512 gated projection are already broadly consistent.
+Only refine the ROI provenance:
 
-## Figure 5: main system comparison
+> The operator stream uses a fixed crop for each video, obtained from the saved person-detection aggregation, rather than a frame-by-frame tracked hand region.
 
-> **Historical repeated segment-level validation of two system configurations.** The full-frame baseline uses a 768-dimensional global VideoMAE stream and scratch initialization; the multimodal configuration uses global and operator streams, vibration descriptors and transferred WEAR temporal-residual layers. Each of five split seeds selects six validation chunks from a pool of 66. Bars show the mean of the five split-level values after averaging six chunks within each split; error bars show the population standard deviation across splits. Checkpoints were selected on these same validation data. Historical preprocessing used activity-label-assisted sensor alignment and shared visual normalization, and same-source or overlapping crops could occur in training and validation. These are descriptive validation results, not an independent test or an isolated fusion ablation. Accuracy and F1 are percentages; Edit is a score on a 0–100 scale, with higher values better.
+Replace the two sentences asserting a specific VideoMAE V2 pretraining recipe
+and its claimed effect on shortcut learning with:
 
-Retain the original values and use the corrected zero-based axes. Do not rename
-SD as a confidence interval or as variability across model initialization seeds.
+> Each stream was represented by a cached 768-dimensional embedding from a pretrained VideoMAE encoder.
 
-## Figure 6: confusion matrices
+Then keep the existing concatenation and gated-projection description. The
+retained caches support this description; a homogeneous V2 extraction recipe
+has not been established for all historical inputs. Use the verified VideoMAE
+reference in [references_verified.bib](references_verified.bib), without claiming
+a fresh end-to-end extraction run. Encoder/checkpoint provenance belongs in the
+supplement, not a new main-text subsection.
 
-> **Historical pooled validation confusion matrices.** Each matrix contains 67,380 valid prediction instances from the same five repeated validation draws. The 30 chunk appearances comprise 27 distinct chunk IDs, with repeated selections retained; distinct IDs do not establish physical independence between crops. Rows indicate reference labels and columns predicted labels, ordered Idle, Sewing and Handling. Cell percentages are row-normalized, and both panels use the same color scale. Counts and percentages are retained from the archived experiment. The label-assisted preprocessing, checkpoint-selection and dependence limitations described in Figure 5 apply.
+## 4.1.3 Vibration feature extraction (lines 483–511)
 
-## Case 1 method diagram
+Keep the existing paragraph and six-feature table. Make these local corrections:
 
-> **Implemented historical Case 1 processing flow.** A gated projection maps two cached 768-dimensional visual streams to 512 dimensions. Each round uses video queries and sensor keys with six-dimensional sensor values, concatenates the resulting context with the visual vector, and applies the same four-stage MS-TCN. The first round starts from an approximately ±2-second candidate support; the second starts from detached first-round predicted segments. The signal controller adjusts support in both rounds. The preprocessing branch explicitly records the historical use of activity annotations for time alignment and interpolation of missing sensor features. The classifier's use of predicted segments must not be confused with upstream label-assisted preprocessing. Zero sensor context applies to unavailable caches; historical masks did not identify all raw gaps inside available caches. This is an implementation diagram, not evidence of independent predictive validity.
+- Define RMS using the **de-baselined acceleration magnitude**.
+- In the table, use `log10(E20–40 + epsilon)` and add `epsilon` to each ratio denominator. Define `epsilon = 10^-12` and total energy over 0.5–150 Hz. The 30-Hz bin belongs to the upper sub-band. These are summed FFT-power features, not calibrated power spectral densities.
+- Replace the claimed exact correspondence between 20–40 Hz and 1,200–1,400 stitches/min with: “The 20–40 Hz band was used as an engineering feature range for machine vibration.” The stated stitch-rate range corresponds to approximately 20–23.3 events/s and does not establish the full band's bounds.
 
-## Single attention-comparison figure or table
+After the table add this short alignment and missing-data description:
 
-> **Frozen-model fixed-versus-dynamic attention comparison.** Fixed attention uses one approximately ±2-second support and one classification pass, without signal-driven resizing or predicted-segment reselection. Dynamic attention retains both original passes, signal resizing and predicted-segment reselection. Both paths use the same five archived DWA checkpoints and the same historical validation chunks, without training or recalibration. Metrics average six chunks within each split and then five split means equally; error bars show population SD, not confidence intervals. This compares complete inference paths, not independently trained architectures. Historical annotation-assisted preprocessing, dependent splits and validation checkpoint selection apply. Fixed inference is slightly higher in this comparison; a dynamic-window advantage is not established.
+> Historical video–vibration offsets were estimated using whole-recording Sewing annotations before the training/validation split and were not independently verified. Accepted sensor windows used zero filling for missing raw samples and interpolation for missing feature rows; when no vibration cache was available, the sensor context was set to zero and visual classification continued. The reported results therefore concern a retrospective, annotation-assisted processing pipeline.
 
-Use the [completed comparison paragraph](../WINDOW_ATTENTION_ABLATION.md#manuscript-ready-paragraph)
-for the Results section. Keep this table separate from the main video-versus-
-multimodal system table.
+The commented-out “manually identified temporal offset” and “keeping flagged”
+paragraphs are **not active manuscript claims**. Remove those stale comments or
+leave them disabled; do not restore them as the method description. The saved
+results do not support a claim that every internal sensor gap triggered video-only
+fallback. The two-second vibration feature window remains separate from the
+attention support described next.
 
-## If retaining the old 30-minute timeline
+## 4.1.4 Multimodal fusion and activity classification (lines 513–519)
 
-> Qualitative reconstruction of the station3 timeline with the saved split-43 checkpoints. Only station3_seg02 belonged to that split's validation set; the other displayed chunks were used for training. This mixed training/validation timeline is not a fully held-out 30-minute evaluation.
+Replace only the first, obsolete fusion paragraph with:
 
-Mark training and validation intervals inside the figure, restrict it to the
-confirmed validation chunk, or move the full timeline to an implementation
-illustration. Do not call the entire sequence unseen.
+> Visual and vibration features were combined through two rounds of local attention and activity classification. In each round, the visual features act as queries to select and weight nearby vibration features. The resulting six-dimensional vibration context is concatenated with the 512-dimensional visual representation and passed to an MS-TCN. The first round starts with a candidate interval of approximately two seconds on either side of each visual anchor. Predicted activity intervals from this round define the candidate support for the second round, and vibration statistics adjust the support in both rounds. The same classifier is reused to produce the final stitching, handling and idling labels. This process operates on precomputed vibration descriptors; it does not re-extract raw vibration features for each predicted activity interval. When a vibration cache is unavailable, the classifier continues with zero sensor context.
 
-## Manuscript-wide replacement checklist
+Keep the following MS-TCN explanation. Change its final sentence to:
 
-| Search phrase | Required correction for Case 1 |
-|---|---|
-| test / unseen recording / four test segments | Five repeated 60/6 segment-level validation draws; no independent final test |
-| 32 segments / 200 epochs / five model seeds | 66 chunks; 150-epoch budget; five split seeds and one model seed, 0 |
-| synchronized / label-free / no leakage | Historical alignment used whole-recording Sewing annotations before splitting |
-| per-frame missing mask / all gaps excluded | Historical file-level availability with internal filling/interpolation; distinguish runtime capability |
-| fixed-window first round of the final model | Initial candidate is fixed, but the final model resizes it |
-| fixed-window control with a second prediction-based window | Incorrect: the active fixed control has exactly one pass and no reselection |
-| no-resize = fixed-window control | Earlier no-resize retained two passes; preserve it as a different archived diagnostic |
-| independent pre-classifier / 2→64 / 256-D residual fusion | Final DWA has shared two-pass MS-TCN and 512+6=518-D input |
-| Edit Distance | Edit score, 0–100, higher is better |
-| DWA improves Accuracy by 1.08% | A 1.08-percentage-point difference between complete historical configurations |
-| ablation proves dynamic attention superior | Unsupported by the completed frozen comparison; report its actual direction |
-| retrained fixed-window baseline | The current fixed path reuses frozen DWA weights; no retraining occurred |
-| cycle-time / capacity improvement | Activity-duration output or potential downstream use, unless separately validated |
-| both cases have independent test sets | Describe Case 1 and Case 2 separately using their actual protocols |
+> In the configuration adopted here, the network comprises four stages, each with eight dilated residual layers and 64 hidden channels, and takes a 518-dimensional fused input.
+
+Replace the `(citation)` placeholder with the verified MS-TCN reference. Replace
+the final training paragraph with:
+
+> The 66 chunks were used in five repeated segment-level splits, with 60 training and six validation chunks per split. Models were trained using Adam for up to 150 epochs, with checkpoints selected by validation F1@0.50. The same validation chunks were used for reporting; there was no independent final test set. Source recordings, including some overlapping crops, occurred in both partitions, and the historical visual normalization was shared across splits without established training-only provenance. These results are therefore descriptive validation summaries. The full-frame video baseline was trained from scratch, whereas the multimodal model used transferred temporal-layer initialization; the detailed configurations are documented in the supplement.
+
+This is enough main-text detail. Keep controller thresholds, full loss equations,
+normalization provenance, split seeds and initialization inventories in the
+[technical reference](../TECHNICAL_AUDIT_REFERENCE.md).
+
+## 4.1.5 Results and Figure 5 (lines 521–534)
+
+Keep the pure-video versus final-multimodal comparison and the two metrics.
+Replace the first results paragraph with:
+
+> The full-frame video model was used as a simple baseline for comparison with the final video–vibration pipeline under the historical validation protocol described above. Figure 5 reports Accuracy and Edit score. Accuracy is the proportion of correctly classified labeled visual anchors. Edit score is the normalized Levenshtein similarity between the predicted and reference sequences of activity labels after consecutive repetitions are collapsed; it ranges from 0 to 100, with higher values indicating closer agreement in activity ordering. Scores were calculated per chunk, averaged over six validation chunks in each split, and then averaged over the five splits. The multimodal pipeline obtained 91.31% Accuracy and an Edit score of 90.25, compared with 90.24% and 90.13 for the full-frame video baseline. The differences of 1.08 percentage points and 0.12 Edit units describe the complete configurations and cannot be attributed to an individual fusion component.
+
+Use the existing LaTeX figure reference in place of the literal “Figure 5.”
+The [updated two-panel figure](../figures/manuscript/fig5_case1_evaluation.svg)
+retains the saved data and metric selection; it corrects the Edit label, uses a
+zero-based scale, and adds split variability. It is also available as
+[PDF](../figures/manuscript/fig5_case1_evaluation.pdf) and
+[PNG](../figures/manuscript/fig5_case1_evaluation.png).
+
+Suggested caption:
+
+> Accuracy and Edit score for the full-frame video baseline and final video–vibration pipeline under historical repeated segment-level validation. Bars show means across five splits after averaging six chunks within each split; error bars show population standard deviations. The preprocessing and validation limitations described in Sections 4.1.3–4.1.4 apply.
+
+The existing 0.2-point Edit claim comes from subtracting rounded values. Use the
+unrounded difference, 0.12 score units. Edit is not an error distance or a
+percentage of correctly recognized cycles.
+
+## Figure 6 and its accompanying paragraph (lines 536–542)
+
+Keep a single confusion matrix for the final multimodal model. Replace “across
+the four test segments” with “pooled across the five repeated validation splits.”
+Keep the reported 7.9% stitching-to-handling and 7.5% handling-to-stitching rates,
+but use “labeled anchors” rather than raw video frames.
+
+The downloaded figure contains a transcription error: the Handling/Handling
+cell displays **23,372**, while the saved predictions contain **23,322**. The
+[corrected figure](../figures/manuscript/fig6_confusion_matrix.svg) retains the
+original class order and one-panel format, with the count corrected. It is also
+available as [PDF](../figures/manuscript/fig6_confusion_matrix.pdf) and
+[PNG](../figures/manuscript/fig6_confusion_matrix.png). No predictions were changed.
+
+Suggested caption:
+
+> Confusion matrix of the final multimodal model, pooled over five repeated validation splits: 30 chunk appearances, 27 distinct chunk identifiers and 67,380 labeled prediction instances. Repeated selections are retained. Rows show reference classes and columns predicted classes; percentages are normalized within each row. Stitching and idling correspond to the code labels Sewing and Idle.
+
+## Fixed versus dynamic window comparison: supplement
+
+Keep the single requested control in the supplement, without a new main-text
+algorithm section. An optional one-sentence main-text reference is sufficient:
+
+> A supplementary comparison using the same frozen checkpoints found similar performance for one-pass fixed-window and two-pass dynamic-window inference, with slightly higher scores for the fixed path; it did not establish a dynamic-window advantage.
+
+The [supplementary comparison](../WINDOW_ATTENTION_ABLATION.md) specifies that
+fixed inference has no second-pass window reselection and that neither model
+was retrained for this comparison. It is not an independently trained ablation.
+
+## Abstract (line 151)
+
+Keep the abstract's framework contribution. Replace only the sentence beginning
+“Each pipeline achieved over 90% accuracy” with:
+
+> The two case studies illustrate the extraction of operator activity and sewing needle condition information, with Case 1 achieving 91.31% mean accuracy under retrospective, annotation-assisted segment-level validation.
+
+This leaves Case 2's numerical findings to its own results section and avoids
+claiming a common independent-test protocol. No DWA mechanics are needed here.
+
+## Discussion (lines 659–665)
+
+Keep the task-to-information-to-middleware argument and the sensor-cost paragraph.
+Replace only “Both classification tasks achieved more than 90% accuracy on the
+test set” and its attached inference with:
+
+> The two cases illustrate how the middleware can derive the targeted shop-floor information. For Case 1, the 91.31% mean accuracy is a historical validation result subject to annotation-assisted preprocessing and dependent data splits, rather than an independent deployment estimate.
+
+Replace “the core pipeline ... can be reused without significant modifications”
+with:
+
+> The pipeline structure and component roles can be reused, while synchronization, labels, calibration and model training or validation must be adapted to the new manufacturing environment.
+
+Treat the earlier examples of applying a pipeline with different labels as
+examples of this adaptation, not demonstrated transfer of the trained model.
+The existing Conclusion already mentions training models for each manufacturer;
+retain that point and make the Discussion consistent with it.
+
+## Conclusion (lines 669–681)
+
+Keep the current framework-focused conclusion and future-work directions.
+Add one sentence to its existing limitations paragraph:
+
+> Case 1 demonstrates the generation of activity information, while independent generalization and the accuracy of derived item-level cycle times or capacity estimates remain to be evaluated.
+
+Do not insert the long technical audit or an attention-ablation summary here.
+The proposed wording corrects the evidence scope while preserving the paper's
+intended contribution.
